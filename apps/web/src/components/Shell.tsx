@@ -95,11 +95,14 @@ export function Shell() {
               <span className={`dot ${pncp.data.estado === 'ok' ? 'ok' : pncp.data.estado}`} aria-hidden="true" />
               <span>
                 PNCP {pncp.data.estado === 'ok' ? 'normal' : pncp.data.estado === 'lento' ? 'lento' : 'fora do ar'}
-                <span className="stack-line">Sincronizado {tempoRelativo(pncp.data.ultimaSincronizacao)}</span>
+                <span className="stack-line">
+                  {pncp.data.ultimaSincronizacao
+                    ? `Sincronizado ${tempoRelativo(pncp.data.ultimaSincronizacao)}`
+                    : 'Primeira sincronização em andamento'}
+                </span>
               </span>
             </div>
           )}
-          <p className="demo-tag">Dados de demonstração: a conexão com a API ainda não existe.</p>
           {usuario && (
             <NavLink to="/perfil" className="side-user">
               <span className="avatar sm" aria-hidden="true">

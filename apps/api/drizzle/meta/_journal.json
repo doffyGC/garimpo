@@ -8,6 +8,13 @@
       "when": 1797561716754,
       "tag": "0000_dashing_luke_cage",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797636811977,
+      "tag": "0001_grey_lethal_legion",
+      "breakpoints": true
     }
   ]
 }

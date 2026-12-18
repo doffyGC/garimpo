@@ -65,6 +65,39 @@ export const memberships = pgTable(
   (t) => [primaryKey({ columns: [t.organizationId, t.userId] })],
 );
 
+/** Sessão de login. O cookie guarda o token; aqui fica só o hash dele. */
+export const sessions = pgTable(
+  'sessions',
+  {
+    id: text('id').primaryKey(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    organizationId: uuid('organization_id')
+      .notNull()
+      .references(() => organizations.id, { onDelete: 'cascade' }),
+    expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [index('sessions_user_idx').on(t.userId)],
+);
+
+/** Convite pendente: quem se cadastrar com este e-mail entra na empresa. */
+export const invitations = pgTable(
+  'invitations',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    organizationId: uuid('organization_id')
+      .notNull()
+      .references(() => organizations.id, { onDelete: 'cascade' }),
+    email: text('email').notNull(),
+    role: memberRole('role').notNull().default('viewer'),
+    invitedBy: uuid('invited_by').references(() => users.id, { onDelete: 'set null' }),
+    createdAt: createdAt(),
+  },
+  (t) => [uniqueIndex('invitations_org_email').on(t.organizationId, t.email)],
+);
+
 // ---------------------------------------------------------------- pesquisas
 
 export const searchSort = pgEnum('search_sort', [
@@ -196,7 +229,10 @@ export const searchMatches = pgTable(
       .notNull()
       .defaultNow(),
   },
-  (t) => [uniqueIndex('search_matches_unique').on(t.searchId, t.tenderId)],
+  (t) => [
+    uniqueIndex('search_matches_unique').on(t.searchId, t.tenderId),
+    index('search_matches_tender_idx').on(t.tenderId),
+  ],
 );
 
 export const notificationKind = pgEnum('notification_kind', [

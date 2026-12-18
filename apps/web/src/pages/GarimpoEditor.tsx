@@ -81,17 +81,33 @@ function Formulario({ id, inicial }: { id: string | undefined; inicial: Garimpo 
     if (Object.keys(e2).length) return;
 
     setSalvando(true);
-    const salvo = await api.salvarGarimpo(form);
-    await qc.invalidateQueries({ queryKey: ['garimpos'] });
-    await qc.invalidateQueries({ queryKey: ['garimpo', salvo.id] });
-    setSalvando(false);
-    toast({ texto: novo ? 'Garimpo criado. A primeira busca roda em instantes.' : 'Alterações salvas.' });
-    navigate(`/garimpos/${salvo.id}`);
+    try {
+      const salvo = await api.salvarGarimpo(form);
+      await qc.invalidateQueries({ queryKey: ['garimpos'] });
+      await qc.invalidateQueries({ queryKey: ['garimpo', salvo.id] });
+      await qc.invalidateQueries({ queryKey: ['resultados', salvo.id] });
+      await qc.invalidateQueries({ queryKey: ['todos-resultados'] });
+      toast({
+        texto: novo
+          ? `Garimpo criado. ${salvo.total === 1 ? '1 licitação encontrada' : `${salvo.total} licitações encontradas`}.`
+          : 'Alterações salvas.',
+      });
+      navigate(`/garimpos/${salvo.id}`);
+    } catch (err) {
+      toast({ texto: err instanceof Error ? err.message : 'Não foi possível salvar.' });
+    } finally {
+      setSalvando(false);
+    }
   }
 
   async function excluir() {
     if (!id) return;
-    await api.excluirGarimpo(id);
+    try {
+      await api.excluirGarimpo(id);
+    } catch (err) {
+      toast({ texto: err instanceof Error ? err.message : 'Não foi possível excluir.' });
+      return;
+    }
     await qc.invalidateQueries({ queryKey: ['garimpos'] });
     toast({ texto: 'Garimpo excluído.' });
     navigate('/garimpos');
@@ -295,8 +311,8 @@ function Previa({ form }: { form: Garimpo }) {
       ) : (
         <>
           <p className={previa.isPlaceholderData ? 'preview-count stale' : 'preview-count'}>
-            <b className="num">{encontradas.length}</b>{' '}
-            {encontradas.length === 1 ? 'licitação aberta combina' : 'licitações abertas combinam'}
+            <b className="num">{previa.data.total}</b>{' '}
+            {previa.data.total === 1 ? 'licitação aberta combina' : 'licitações abertas combinam'}
           </p>
           {encontradas.length === 0 ? (
             <p className="preview-empty">
@@ -319,11 +335,12 @@ function Previa({ form }: { form: Garimpo }) {
               ))}
             </ul>
           )}
-          {encontradas.length > MOSTRAR && (
-            <p className="cell-sub">e mais {encontradas.length - MOSTRAR}.</p>
+          {previa.data.total > MOSTRAR && (
+            <p className="cell-sub">e mais {previa.data.total - MOSTRAR}.</p>
           )}
           <p className="preview-note">
-            Prévia sobre as {previa.data.base} licitações abertas dos dados de demonstração.
+            Prévia sobre as {previa.data.base.toLocaleString('pt-BR')} licitações abertas que o Garimpo
+            acompanha no PNCP.
           </p>
         </>
       )}

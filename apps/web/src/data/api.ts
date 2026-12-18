@@ -1,168 +1,140 @@
-// Camada de dados do front. Hoje responde com dados sintéticos em memória
-// (mock.ts); quando a API existir, só este arquivo muda: as telas conversam
-// apenas com estas funções.
-import * as db from './mock';
-import { combina, normalizar } from './aderencia';
+// Camada de dados do front: as telas conversam só com estas funções.
+// Tudo passa por /api (em desenvolvimento, o Vite faz proxy para a API Nest).
 import type {
+  Empresa,
   Garimpo,
   GarimpoResumo,
+  Licitacao,
   MatchStatus,
   Membro,
+  Notificacao,
   Papel,
   Previa,
   Resultado,
   ResultadoComGarimpo,
+  StatusPncp,
   Usuario,
 } from './types';
 
-const LATENCIA = 250;
-
-function espera<T>(valor: T, ms = LATENCIA): Promise<T> {
-  return new Promise((resolve) =>
-    setTimeout(() => resolve(structuredClone(valor)), ms),
-  );
+/** Erro da API com o status HTTP. A mensagem já vem escrita para quem usa. */
+export class ErroApi extends Error {
+  readonly status: number;
+  constructor(message: string, status: number) {
+    super(message);
+    this.status = status;
+  }
 }
 
-function falha(mensagem: string, ms = LATENCIA): Promise<never> {
-  return new Promise((_, reject) =>
-    setTimeout(() => reject(new Error(mensagem)), ms),
-  );
+/** Chamado quando a sessão expira (401): o SessaoProvider leva para o login. */
+let aoExpirar: () => void = () => {};
+export function quandoExpirar(fn: () => void) {
+  aoExpirar = fn;
+}
+
+async function chamar<T>(caminho: string, init: RequestInit & { json?: unknown } = {}): Promise<T> {
+  const { json, ...resto } = init;
+  let r: Response;
+  try {
+    r = await fetch(`/api${caminho}`, {
+      ...resto,
+      credentials: 'include',
+      headers: json === undefined ? resto.headers : { 'content-type': 'application/json', ...resto.headers },
+      body: json === undefined ? resto.body : JSON.stringify(json),
+    });
+  } catch {
+    throw new ErroApi('Sem conexão com o Garimpo. Confira sua internet e tente de novo.', 0);
+  }
+  if (r.status === 204) return undefined as T;
+  const corpo = await r.json().catch(() => null);
+  if (!r.ok) {
+    const msg = corpo?.message;
+    const texto = Array.isArray(msg) ? msg[0] : typeof msg === 'string' ? msg : null;
+    if (r.status === 401 && !caminho.startsWith('/auth/')) aoExpirar();
+    throw new ErroApi(
+      texto ?? (r.status >= 500 ? 'Algo deu errado do nosso lado. Tente de novo em instantes.' : 'Não foi possível concluir.'),
+      r.status,
+    );
+  }
+  return corpo as T;
 }
 
 // ---------------------------------------------------------------- sessão
 
-const CHAVE_SESSAO = 'garimpo.sessao';
-
-export function sessaoAtual(): Usuario | null {
-  const salvo = localStorage.getItem(CHAVE_SESSAO);
-  return salvo ? (JSON.parse(salvo) as Usuario) : null;
-}
-
-export async function entrar(email: string, senha: string): Promise<Usuario> {
-  if (!email.includes('@') || senha.length < 6) {
-    return falha('E-mail ou senha incorretos. Confira e tente de novo.', 600);
+/** Quem está logado, ou null. Lido uma vez ao abrir o app. */
+export async function sessaoAtual(): Promise<Usuario | null> {
+  try {
+    return await chamar<Usuario>('/auth/sessao');
+  } catch (e) {
+    if (e instanceof ErroApi && e.status === 401) return null;
+    throw e;
   }
-  const usuario = { ...db.usuario, email };
-  localStorage.setItem(CHAVE_SESSAO, JSON.stringify(usuario));
-  return espera(usuario, 600);
 }
 
-export async function cadastrar(dados: {
+export function entrar(email: string, senha: string): Promise<Usuario> {
+  return chamar('/auth/entrar', { method: 'POST', json: { email, senha } });
+}
+
+export function cadastrar(dados: {
   nome: string;
   email: string;
   senha: string;
   empresa: string;
   cnpj: string;
 }): Promise<Usuario> {
-  if (dados.email.endsWith('@exemplo.com')) {
-    return falha('Já existe uma conta com este e-mail. Entre ou recupere a senha.', 700);
-  }
-  const usuario: Usuario = {
-    id: 'u-novo',
-    nome: dados.nome,
-    email: dados.email,
-    papel: 'admin',
-  };
-  db.empresa.nome = dados.empresa;
-  db.empresa.cnpj = dados.cnpj;
-  localStorage.setItem(CHAVE_SESSAO, JSON.stringify(usuario));
-  return espera(usuario, 700);
+  return chamar('/auth/cadastro', { method: 'POST', json: dados });
 }
 
-export function sair() {
-  localStorage.removeItem(CHAVE_SESSAO);
+export function sair(): Promise<void> {
+  return chamar('/auth/sair', { method: 'POST' });
 }
 
 // ---------------------------------------------------------------- garimpos
 
-function resumir(g: GarimpoResumo): GarimpoResumo {
-  const doGarimpo = db.resultados.filter((r) => r.garimpoId === g.id);
-  return {
-    ...g,
-    total: doGarimpo.length,
-    novas: doGarimpo.filter((r) => r.status === 'nova').length,
-  };
-}
-
 export function listarGarimpos(): Promise<GarimpoResumo[]> {
-  return espera(db.garimpos.map(resumir));
+  return chamar('/garimpos');
 }
 
 export function obterGarimpo(id: string): Promise<GarimpoResumo> {
-  const g = db.garimpos.find((x) => x.id === id);
-  return g ? espera(resumir(g)) : falha('Garimpo não encontrado.');
+  return chamar(`/garimpos/${encodeURIComponent(id)}`);
 }
 
+/** Cria (sem id) ou atualiza. Ao salvar, a API já roda o garimpo. */
 export function salvarGarimpo(dados: Garimpo): Promise<GarimpoResumo> {
-  const i = db.garimpos.findIndex((x) => x.id === dados.id);
-  if (i >= 0) {
-    db.garimpos[i] = { ...db.garimpos[i], ...dados };
-    return espera(resumir(db.garimpos[i]), 400);
-  }
-  const novo: GarimpoResumo = {
-    ...dados,
-    id: `g-${Date.now().toString(36)}`,
-    ultimaExecucao: null,
-    novas: 0,
-    total: 0,
-  };
-  db.garimpos.push(novo);
-  return espera(novo, 400);
+  const { id, ultimaExecucao: _gerado, ...corpo } = dados;
+  return id
+    ? chamar(`/garimpos/${encodeURIComponent(id)}`, { method: 'PUT', json: corpo })
+    : chamar('/garimpos', { method: 'POST', json: corpo });
 }
 
 export function excluirGarimpo(id: string): Promise<void> {
-  const i = db.garimpos.findIndex((x) => x.id === id);
-  if (i >= 0) db.garimpos.splice(i, 1);
-  return espera(undefined);
+  return chamar(`/garimpos/${encodeURIComponent(id)}`, { method: 'DELETE' });
 }
 
 // ---------------------------------------------------------------- resultados
 
 export function listarResultados(garimpoId: string): Promise<Resultado[]> {
-  return espera(db.resultados.filter((r) => r.garimpoId === garimpoId));
+  return chamar(`/garimpos/${encodeURIComponent(garimpoId)}/resultados`);
 }
 
-/** Todos os resultados de garimpos ativos, com o nome do garimpo (tela Hoje). */
+/** Resultados ainda abertos de todos os garimpos ativos, com o nome do garimpo (tela Hoje). */
 export function listarTodosResultados(): Promise<ResultadoComGarimpo[]> {
-  const ativos = new Map(db.garimpos.filter((g) => g.ativo).map((g) => [g.id, g.nome]));
-  return espera(
-    db.resultados
-      .filter((r) => ativos.has(r.garimpoId))
-      .map((r) => ({ ...r, garimpoNome: ativos.get(r.garimpoId)! })),
-  );
+  return chamar('/resultados');
 }
 
-/**
- * O que o garimpo encontraria agora entre as licitações abertas. Hoje roda
- * sobre os dados de demonstração; na API real, vira uma busca no banco.
- */
+/** O que o garimpo encontraria agora entre as licitações abertas. Não grava nada. */
 export function previaGarimpo(g: Garimpo): Promise<Previa> {
-  const termos = g.palavrasChave.filter((t) => normalizar(t).trim());
-  const excluidas = g.palavrasExcluidas.filter((t) => normalizar(t).trim());
-  const abertas = [...db.licitacoes, ...db.outrasAbertas];
-  const encontradas: Previa['encontradas'] = [];
-
-  if (termos.length) {
-    for (const l of abertas) {
-      const textos = [l.objeto, ...l.itens.map((i) => i.descricao)];
-      if (excluidas.some((x) => textos.some((t) => combina(t, x)))) continue;
-      if (g.ufs.length && !g.ufs.includes(l.uf)) continue;
-      if (g.modalidades.length && !g.modalidades.includes(l.modalidadeId)) continue;
-      if (g.valorMin && (l.valorEstimado ?? 0) < g.valorMin) continue;
-      if (g.valorMax && (l.valorEstimado ?? Infinity) > g.valorMax) continue;
-      if (g.minItens && l.itens.length < g.minItens) continue;
-      const achados = termos.filter((t) => textos.some((x) => combina(x, t)));
-      if (!achados.length) continue;
-      const itensCombinam = l.itens.filter((it) => termos.some((t) => combina(it.descricao, t))).length;
-      encontradas.push({ licitacao: l, termos: achados, itensCombinam });
-    }
-  }
-  encontradas.sort(
-    (a, b) =>
-      new Date(a.licitacao.encerramentoEm ?? 0).getTime() -
-      new Date(b.licitacao.encerramentoEm ?? 0).getTime(),
-  );
-  return espera({ base: abertas.length, encontradas }, 180);
+  return chamar('/garimpos/previa', {
+    method: 'POST',
+    json: {
+      palavrasChave: g.palavrasChave,
+      palavrasExcluidas: g.palavrasExcluidas,
+      ufs: g.ufs,
+      modalidades: g.modalidades,
+      minItens: g.minItens,
+      valorMin: g.valorMin,
+      valorMax: g.valorMax,
+    },
+  });
 }
 
 export function marcarResultado(
@@ -170,83 +142,54 @@ export function marcarResultado(
   licitacaoId: string,
   status: MatchStatus,
 ): Promise<void> {
-  const r = db.resultados.find(
-    (x) => x.garimpoId === garimpoId && x.licitacao.id === licitacaoId,
+  return chamar(
+    `/garimpos/${encodeURIComponent(garimpoId)}/resultados/${encodeURIComponent(licitacaoId)}`,
+    { method: 'PATCH', json: { status } },
   );
-  if (r) r.status = status;
-  return espera(undefined, 120);
 }
 
 export function obterLicitacao(
   id: string,
-): Promise<{ licitacao: Resultado['licitacao']; resultados: Resultado[] }> {
-  const licitacao = [...db.licitacoes, ...db.outrasAbertas].find((l) => l.id === id);
-  if (!licitacao) return falha('Licitação não encontrada.');
-  return espera({
-    licitacao,
-    resultados: db.resultados.filter((r) => r.licitacao.id === id),
-  });
+): Promise<{ licitacao: Licitacao; resultados: Resultado[] }> {
+  return chamar(`/licitacoes/${encodeURIComponent(id)}`);
 }
 
 // ---------------------------------------------------------------- notificações e status
 
-export function listarNotificacoes() {
-  return espera(db.notificacoes);
+export function listarNotificacoes(): Promise<Notificacao[]> {
+  return chamar('/notificacoes');
 }
 
 export function marcarNotificacoesLidas(): Promise<void> {
-  db.notificacoes.forEach((n) => (n.lida = true));
-  return espera(undefined, 120);
+  return chamar('/notificacoes/lidas', { method: 'POST' });
 }
 
-export function obterStatusPncp() {
-  return espera(db.statusPncp);
+export function obterStatusPncp(): Promise<StatusPncp> {
+  return chamar('/pncp/status');
 }
 
 // ---------------------------------------------------------------- empresa e equipe
 
-export function obterEmpresa() {
-  return espera(db.empresa);
+export function obterEmpresa(): Promise<Empresa> {
+  return chamar('/empresa');
 }
 
-export function listarMembros() {
-  return espera(db.membros);
+export function listarMembros(): Promise<Membro[]> {
+  return chamar('/equipe');
 }
 
 export function convidarMembro(email: string, papel: Papel): Promise<Membro> {
-  if (db.membros.some((m) => m.email === email)) {
-    return falha('Essa pessoa já faz parte da equipe.');
-  }
-  const membro: Membro = {
-    id: `m-${Date.now().toString(36)}`,
-    nome: '',
-    email,
-    papel,
-    ultimoAcesso: null,
-    convitePendente: true,
-  };
-  db.membros.push(membro);
-  return espera(membro, 400);
+  return chamar('/equipe/convites', { method: 'POST', json: { email, papel } });
 }
 
 export function alterarPapel(id: string, papel: Papel): Promise<void> {
-  const m = db.membros.find((x) => x.id === id);
-  if (m) m.papel = papel;
-  return espera(undefined, 150);
+  return chamar(`/equipe/${encodeURIComponent(id)}`, { method: 'PATCH', json: { papel } });
 }
 
 export function removerMembro(id: string): Promise<void> {
-  const i = db.membros.findIndex((x) => x.id === id);
-  if (i >= 0) db.membros.splice(i, 1);
-  return espera(undefined, 150);
+  return chamar(`/equipe/${encodeURIComponent(id)}`, { method: 'DELETE' });
 }
 
-export function atualizarPerfil(dados: { nome: string; email: string }) {
-  db.usuario.nome = dados.nome;
-  db.usuario.email = dados.email;
-  const sessao = sessaoAtual();
-  if (sessao) {
-    localStorage.setItem(CHAVE_SESSAO, JSON.stringify({ ...sessao, ...dados }));
-  }
-  return espera(db.usuario, 400);
+export function atualizarPerfil(dados: { nome: string; email: string }): Promise<Usuario> {
+  return chamar('/perfil', { method: 'PATCH', json: dados });
 }

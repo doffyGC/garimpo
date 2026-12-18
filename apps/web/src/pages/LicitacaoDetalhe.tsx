@@ -10,6 +10,7 @@ import {
   formatarNumero,
   formatarValor,
 } from '../lib/format';
+import { useSessao } from '../lib/sessao';
 import { useMarcar } from '../lib/triagem';
 import {
   BotoesTriagem,
@@ -33,9 +34,10 @@ export function LicitacaoDetalhe() {
   const resultado = resultados.find((r) => r.garimpoId === garimpoId);
   const garimpo = garimpos.data?.find((g) => g.id === garimpoId);
 
-  // Abrir uma licitação nova conta como "vista".
+  // Abrir uma licitação nova conta como "vista" (para quem pode marcar).
+  const podeMarcar = useSessao()?.papel !== 'leitor';
   useEffect(() => {
-    if (resultado?.status === 'nova' && garimpoId) {
+    if (podeMarcar && resultado?.status === 'nova' && garimpoId) {
       void api.marcarResultado(garimpoId, id, 'vista').then(() => {
         void qc.invalidateQueries({ queryKey: ['garimpos'] });
         void qc.invalidateQueries({ queryKey: ['resultados', garimpoId] });
@@ -44,7 +46,7 @@ export function LicitacaoDetalhe() {
         void qc.invalidateQueries({ queryKey: ['licitacao', id] });
       });
     }
-  }, [resultado?.status, garimpoId, id, qc]);
+  }, [podeMarcar, resultado?.status, garimpoId, id, qc]);
 
   function marcar(status: MatchStatus) {
     if (!resultado) return;

@@ -8,6 +8,23 @@ on:
 jobs:
   check:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: garimpo
+          POSTGRES_PASSWORD: garimpo
+          POSTGRES_DB: garimpo
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U garimpo"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgres://garimpo:garimpo@localhost:5433/garimpo
+      SYNC_INTERVALO_MIN: '0'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -17,5 +34,6 @@ jobs:
       - run: npx -y npm@11 ci
       - run: npm run lint
       - run: npm test
+      - run: npm run db:migrate -w @garimpo/api
       - run: npm run test:e2e -w @garimpo/api
       - run: npm run build

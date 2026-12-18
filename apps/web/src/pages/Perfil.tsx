@@ -20,14 +20,18 @@ export function Perfil() {
   async function salvar(e: FormEvent) {
     e.preventDefault();
     setSalvando(true);
-    await api.atualizarPerfil({ nome, email });
-    definir(api.sessaoAtual());
-    setSalvando(false);
-    toast({ texto: 'Perfil atualizado.' });
+    try {
+      definir(await api.atualizarPerfil({ nome, email }));
+      toast({ texto: 'Perfil atualizado.' });
+    } catch (err) {
+      toast({ texto: err instanceof Error ? err.message : 'Não foi possível salvar.' });
+    } finally {
+      setSalvando(false);
+    }
   }
 
-  function sair() {
-    api.sair();
+  async function sair() {
+    await api.sair().catch(() => {});
     definir(null);
     navigate('/entrar');
   }

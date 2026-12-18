@@ -12,6 +12,7 @@ import { AlertTriangle, RotateCcw, Star, X } from 'lucide-react';
 import type { MatchStatus, Resultado, StatusPncp } from '../data/types';
 import { ROTULO_STATUS, diasAte, formatarDataHora } from '../lib/format';
 import { trechos } from '../data/aderencia';
+import { useSessao } from '../lib/sessao';
 
 /** Marca do Garimpo: uma bateia (prato de garimpar) com uma pepita. */
 export function Logo({ className = 'logo' }: { className?: string }) {
@@ -49,8 +50,10 @@ export function PncpBanner({ status }: { status: StatusPncp | undefined }) {
         <strong>
           {status.estado === 'fora' ? 'PNCP fora do ar.' : 'PNCP lento.'}
         </strong>{' '}
-        {status.mensagem} Última sincronização{' '}
-        {formatarDataHora(status.ultimaSincronizacao)}.
+        {status.mensagem}
+        {status.ultimaSincronizacao && (
+          <> Última sincronização {formatarDataHora(status.ultimaSincronizacao)}.</>
+        )}
       </div>
     </div>
   );
@@ -366,6 +369,9 @@ export function BotoesTriagem({
   status: MatchStatus;
   onMarcar: (s: MatchStatus) => void;
 }) {
+  // Leitor só consulta: a API recusaria a marcação.
+  const papel = useSessao()?.papel;
+  if (papel === 'leitor') return null;
   const interessa = status === 'interessante';
   const descartada = status === 'descartada';
   return (

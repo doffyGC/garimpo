@@ -19,10 +19,13 @@ Base: `https://pncp.gov.br/api`. Nenhum endpoint de consulta exige autenticaçã
 
 ## Regras práticas
 
-- `tamanhoPagina` vai **até 50**. Com 51 ou mais, a API responde 400 "Tamanho de página inválido".
+- `tamanhoPagina` vai **de 10 a 50** (conferido em 2026-12-18). Abaixo de 10 ou acima de 50, a API responde 400.
 - A resposta paginada traz `data`, `totalRegistros`, `totalPaginas`, `numeroPagina`, `paginasRestantes` e `empty`.
 - Uma consulta sem resultados pode responder **204** sem corpo.
-- Em 2026-12-17 havia **13.615** contratações com proposta aberta (cerca de 273 páginas de 50).
+- Em `/contratacoes/proposta`, `dataFinal` significa "propostas que encerram até esta data". Com a data de hoje vêm poucas dezenas; com +1 mês, cerca de 19 mil; com +1 ano a consulta estoura o tempo. O sync usa hoje + `SYNC_JANELA_DIAS` (45 por padrão).
+- Em 2026-12-18 eram **20.615** contratações (413 páginas de 50) com encerramento nos próximos 45 dias.
+- Datas vêm **sem fuso** e estão no horário de Brasília: o cliente acrescenta `-03:00` (`parsePncpDate`).
+- Há **limite de requisições**: o PNCP responde 429 com uma página HTML "Limite de requisições excedido". O cliente trata o 429 como indisponibilidade passageira, respeita o `Retry-After` (10 s se não vier) e o sync busca no máximo 2 páginas ao mesmo tempo.
 - `numeroControlePNCP` (por exemplo `82765488000102-1-000015/2023`) identifica a contratação e se decompõe em `{cnpj}-{?}-{sequencial}/{ano}`. Ver `parseNumeroControle` em `apps/api/src/pncp/pncp.client.ts`.
 - O portal também usa um endpoint de busca textual (`/api/search`), mas ele não é documentado e recusou a conexão nos testes. **Não dependa dele.**
 

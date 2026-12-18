@@ -7,6 +7,7 @@ import type {
 } from './pncp.types.js';
 
 export const PNCP_BASE_URL = 'https://pncp.gov.br/api';
+export const PNCP_MIN_PAGE_SIZE = 10;
 export const PNCP_MAX_PAGE_SIZE = 50;
 
 /**
@@ -17,6 +18,8 @@ export class PncpUnavailableError extends Error {
   constructor(
     message: string,
     readonly status?: number,
+    /** Quanto o PNCP pediu para esperar antes de tentar de novo (429 com Retry-After). */
+    readonly esperarMs?: number,
   ) {
     super(message);
     this.name = 'PncpUnavailableError';
@@ -59,6 +62,17 @@ export function formatPncpDate(date: Date): string {
   return `${y}${m}${d}`;
 }
 
+/**
+ * As datas do PNCP vêm sem fuso ("2026-12-18T23:59:59") e estão no horário
+ * de Brasília. Converte para um Date correto.
+ */
+export function parsePncpDate(valor: string | null | undefined): Date | null {
+  if (!valor) return null;
+  const comFuso = /[zZ]|[+-]\d{2}:?\d{2}$/.test(valor) ? valor : `${valor}-03:00`;
+  const d = new Date(comFuso);
+  return Number.isNaN(d.getTime()) ? null : d;
+}
+
 /** "82765488000102-1-000015/2023" -> { cnpj, ano: 2023, sequencial: 15 } */
 export function parseNumeroControle(numeroControlePNCP: string): PncpCompraRef {
   const match = /^(\d{14})-\d+-(\d+)\/(\d{4})$/.exec(numeroControlePNCP);
@@ -88,9 +102,9 @@ export class PncpClient {
     query: OpenProposalsQuery,
   ): Promise<PncpPage<PncpContratacao>> {
     const tamanhoPagina = query.tamanhoPagina ?? PNCP_MAX_PAGE_SIZE;
-    if (tamanhoPagina < 1 || tamanhoPagina > PNCP_MAX_PAGE_SIZE) {
+    if (tamanhoPagina < PNCP_MIN_PAGE_SIZE || tamanhoPagina > PNCP_MAX_PAGE_SIZE) {
       throw new RangeError(
-        `tamanhoPagina deve estar entre 1 e ${PNCP_MAX_PAGE_SIZE}`,
+        `tamanhoPagina deve estar entre ${PNCP_MIN_PAGE_SIZE} e ${PNCP_MAX_PAGE_SIZE}`,
       );
     }
     return this.get('/consulta/v1/contratacoes/proposta', {
@@ -144,6 +158,15 @@ export class PncpClient {
       throw new PncpUnavailableError(`PNCP inacessível (${path}): ${reason}`);
     }
 
+    // Limite de requisições: é passageiro, então conta como indisponível (vale retentar).
+    if (response.status === 429) {
+      const segundos = Number(response.headers.get('retry-after'));
+      throw new PncpUnavailableError(
+        `PNCP pediu para esperar (429) em ${path}`,
+        429,
+        Number.isFinite(segundos) && segundos > 0 ? segundos * 1000 : 10_000,
+      );
+    }
     if (response.status >= 500) {
       throw new PncpUnavailableError(
         `PNCP respondeu ${response.status} em ${path}`,

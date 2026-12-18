@@ -28,13 +28,21 @@ export function useMarcar() {
         );
       qc.setQueryData<Resultado[]>(['resultados', r.garimpoId], troca);
       qc.setQueryData<Resultado[]>(['todos-resultados'], troca);
-      void api.marcarResultado(r.garimpoId, r.licitacao.id, s).then(() => {
-        void qc.invalidateQueries({ queryKey: ['garimpos'] });
-        void qc.invalidateQueries({ queryKey: ['garimpo', r.garimpoId] });
-        void qc.invalidateQueries({ queryKey: ['licitacao', r.licitacao.id] });
-      });
+      void api
+        .marcarResultado(r.garimpoId, r.licitacao.id, s)
+        .catch((err: unknown) => {
+          // Não gravou: as listas voltam ao que a API tem.
+          void qc.invalidateQueries({ queryKey: ['resultados', r.garimpoId] });
+          void qc.invalidateQueries({ queryKey: ['todos-resultados'] });
+          toast({ texto: err instanceof Error ? err.message : 'Não foi possível marcar.' });
+        })
+        .finally(() => {
+          void qc.invalidateQueries({ queryKey: ['garimpos'] });
+          void qc.invalidateQueries({ queryKey: ['garimpo', r.garimpoId] });
+          void qc.invalidateQueries({ queryKey: ['licitacao', r.licitacao.id] });
+        });
     },
-    [qc],
+    [qc, toast],
   );
 
   return useCallback(

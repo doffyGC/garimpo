@@ -42,15 +42,20 @@ cp .env.example .env
 npx npm@11 install                 # o npm 10 tem um bug com workspaces
 npm run db:up                      # Postgres na porta 5433
 npm run db:migrate -w @garimpo/api
-npm run dev:api                    # http://localhost:3000/health
-npm run dev:web                    # http://localhost:5180
+npm run sync -w @garimpo/api       # primeira carga do PNCP (alguns minutos)
+npm run dev:api                    # http://localhost:3000/api/health
+npm run dev:web                    # http://localhost:5180 (faz proxy de /api para a 3000)
 ```
+
+Depois, crie uma conta em http://localhost:5180/cadastro. A API sincroniza o PNCP
+sozinha a cada `SYNC_INTERVALO_MIN` minutos; para testar com menos dados, use
+`SYNC_MAX_PAGINAS=10`.
 
 Testes e verificações:
 
 ```bash
 npm test
-npm run test:e2e -w @garimpo/api
+npm run test:e2e -w @garimpo/api   # precisa do Postgres com as migrações
 npm run lint
 npm run build
 ```

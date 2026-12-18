@@ -364,11 +364,6 @@ mark {
   background: rgb(255 255 255 / 12%);
   color: var(--side-text);
 }
-.demo-tag {
-  font-size: 11.5px;
-  color: var(--side-text-2);
-  line-height: 1.4;
-}
 .pncp {
   display: flex;
   gap: 8px;

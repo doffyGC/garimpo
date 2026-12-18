@@ -1,5 +1,5 @@
-// Regra única de "combina": usada na prévia do editor e no destaque dos termos.
-// Quando a API existir, ela aplica a mesma regra no servidor.
+// Regra única de "combina". Cópia de apps/api/src/aderencia/aderencia.ts: mude as duas juntas.
+// A API decide com ela o que entra num garimpo; aqui ela destaca os termos.
 
 /** Tira acentos e maiúsculas sem mudar o comprimento (os índices batem com o original). */
 export function normalizar(t: string): string {

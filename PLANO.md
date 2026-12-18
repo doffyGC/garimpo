@@ -25,29 +25,33 @@ virou e a ordem de construção.
 
 ## Fase 1: dados
 
-- [ ] Integrar o Drizzle ao Nest (`@nestjs/drizzle`) e à configuração (`@nestjs/config` + validação do env)
-- [ ] Job de sincronização: paginar `/contratacoes/proposta`, fazer upsert em `tenders`, registrar em `sync_runs`
-- [ ] Retry com backoff e limite de taxa nas chamadas ao PNCP
-- [ ] Busca de itens sob demanda, com cache em `tender_items`
-- [ ] Postgres no CI para testes de integração
+- [x] Integrar o Drizzle ao Nest (módulo próprio) e validar o env com zod
+- [x] Job de sincronização: paginar `/contratacoes/proposta`, fazer upsert em `tenders`, registrar em `sync_runs`
+- [x] Retry com backoff e limite de taxa nas chamadas ao PNCP (inclui 429 com Retry-After)
+- [x] Busca de itens sob demanda, com cache em `tender_items`
+- [x] Postgres no CI para testes de integração
 - [ ] Busca sem acento (extensão `unaccent` com uma configuração de texto própria)
 
 ## Fase 2: contas e garimpos
 
-- [ ] Cadastro e login (sessão em cookie httpOnly), senhas com argon2
-- [ ] Empresa (workspace), convite de membros, papéis admin/editor/viewer com guards
-- [ ] CRUD de garimpos com validação (zod via Standard Schema)
-- [ ] Motor de matching: roda cada garimpo na frequência configurada, grava em `search_matches`
-- [ ] Notificações na interface e por e-mail (Resend ou SES), com resumo das novas licitações
-- [ ] Endpoints de resultados (com status), detalhe da licitação com itens e arquivos, relatório por período com exportação CSV
+- [x] Cadastro e login (sessão em cookie httpOnly), senhas com argon2
+- [x] Empresa (workspace), convite de membros, papéis admin/editor/viewer com guards (o convite ainda não manda e-mail: vale ao se cadastrar com o endereço)
+- [x] CRUD de garimpos com validação (zod via Standard Schema)
+- [x] Motor de matching: roda cada garimpo na frequência configurada, grava em `search_matches`
+- [x] Notificações na interface
+- [ ] Notificações por e-mail (Resend ou SES), com resumo das novas licitações
+- [ ] Aderência mais precisa: hoje o termo vale como começo de palavra, então "computador" também pega "computadorizada"
+- [x] Endpoints de resultados (com status) e detalhe da licitação com itens e arquivos
+- [ ] Relatório por período com exportação CSV
 
 ## Fase 3: front
 
 - [x] Redesenho da interface: padrão da categoria, com o Notion como régua de acabamento (ver PRODUCT.md e DESIGN.md)
-- [x] Telas com dados sintéticos (`apps/web/src/data/mock.ts`): resultados com triagem pelo teclado, detalhe com itens e arquivos, garimpos, editor de garimpo, notificações, equipe, perfil, login e cadastro
+- [x] Telas (primeiro com dados sintéticos, hoje ligadas à API): resultados com triagem pelo teclado, detalhe com itens e arquivos, garimpos, editor de garimpo, notificações, equipe, perfil, login e cadastro
 - [x] Banner de "PNCP instável", estados de vazio, carregamento e erro, layout responsivo
-- [ ] Trocar a camada simulada (`apps/web/src/data/api.ts`) pelas chamadas reais da API
-- [ ] Autenticação real (hoje a sessão é simulada no localStorage)
+- [x] Trocar a camada simulada (`apps/web/src/data/api.ts`) pelas chamadas reais da API
+- [x] Autenticação real
+- [ ] Esconder ações de edição para o papel leitor (hoje só a triagem some; a API recusa o resto)
 - [ ] Testes de componentes e e2e do front
 
 ## Fase 4: lançamento

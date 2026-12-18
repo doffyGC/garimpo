@@ -111,8 +111,11 @@ export interface Usuario {
 
 export interface StatusPncp {
   estado: 'ok' | 'lento' | 'fora';
-  ultimaSincronizacao: string;
+  /** null = nenhuma sincronização terminou ainda. */
+  ultimaSincronizacao: string | null;
   mensagem: string | null;
+  /** Quantas licitações abertas o Garimpo tem no banco. */
+  abertas: number;
 }
 
 /** Licitação de um resultado, com o nome do garimpo que a encontrou (tela Hoje). */
@@ -124,6 +127,8 @@ export interface ResultadoComGarimpo extends Resultado {
 export interface Previa {
   /** Quantas licitações abertas foram consideradas. */
   base: number;
+  /** Quantas combinam no total (a lista traz só as primeiras, por prazo). */
+  total: number;
   encontradas: {
     licitacao: Licitacao;
     termos: string[];

@@ -8,6 +8,11 @@ const PORTA = 5180
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
-  server: { port: PORTA, strictPort: true },
+  server: {
+    port: PORTA,
+    strictPort: true,
+    // A API Nest roda na 3000; mesma origem evita CORS e deixa o cookie de sessão simples.
+    proxy: { '/api': 'http://localhost:3000' },
+  },
   preview: { port: 4180, strictPort: true },
 })
