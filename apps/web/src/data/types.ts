@@ -53,6 +53,8 @@ export interface Licitacao {
   municipio: string;
   uf: string;
   modalidade: string;
+  /** Código da modalidade no PNCP (6 = pregão eletrônico, 8 = dispensa...). */
+  modalidadeId: number;
   numeroCompra: string;
   valorEstimado: number | null;
   publicadaEm: string;
@@ -111,4 +113,20 @@ export interface StatusPncp {
   estado: 'ok' | 'lento' | 'fora';
   ultimaSincronizacao: string;
   mensagem: string | null;
+}
+
+/** Licitação de um resultado, com o nome do garimpo que a encontrou (tela Hoje). */
+export interface ResultadoComGarimpo extends Resultado {
+  garimpoNome: string;
+}
+
+/** O que um garimpo encontraria agora, calculado enquanto a pessoa edita. */
+export interface Previa {
+  /** Quantas licitações abertas foram consideradas. */
+  base: number;
+  encontradas: {
+    licitacao: Licitacao;
+    termos: string[];
+    itensCombinam: number;
+  }[];
 }

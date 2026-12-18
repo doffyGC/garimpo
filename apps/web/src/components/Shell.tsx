@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
-import { Bell, FileText, Menu as MenuIcon, Pause, Pickaxe, Plus, Users } from 'lucide-react';
+import { Bell, Menu as MenuIcon, Pickaxe, Plus, Sun, Users } from 'lucide-react';
 import * as api from '../data/api';
 import { iniciais, tempoRelativo } from '../lib/format';
 import { Logo } from './ui';
@@ -38,6 +38,14 @@ export function Shell() {
         </div>
 
         <nav>
+          <NavLink to="/" end className="nav-link">
+            <Sun size={16} aria-hidden="true" />
+            <span className="label">Hoje</span>
+          </NavLink>
+          <NavLink to="/garimpos" end className="nav-link">
+            <Pickaxe size={16} aria-hidden="true" />
+            <span className="label">Garimpos</span>
+          </NavLink>
           <NavLink to="/notificacoes" className="nav-link">
             <Bell size={16} aria-hidden="true" />
             <span className="label">Notificações</span>
@@ -47,10 +55,6 @@ export function Shell() {
               </span>
             )}
           </NavLink>
-          <NavLink to="/garimpos" end className="nav-link">
-            <Pickaxe size={16} aria-hidden="true" />
-            <span className="label">Todos os garimpos</span>
-          </NavLink>
           <NavLink to="/equipe" className="nav-link">
             <Users size={16} aria-hidden="true" />
             <span className="label">Equipe</span>
@@ -59,7 +63,7 @@ export function Shell() {
 
         <div className="side-section">
           <div className="side-heading">
-            <span id="garimpos-heading">Garimpos</span>
+            <span id="garimpos-heading">Seus garimpos</span>
             <NavLink to="/garimpos/novo" aria-label="Novo garimpo" title="Novo garimpo">
               <Plus size={14} />
             </NavLink>
@@ -71,12 +75,12 @@ export function Shell() {
                 to={`/garimpos/${g.id}`}
                 className={g.ativo ? 'nav-link' : 'nav-link paused'}
               >
-                <FileText size={16} aria-hidden="true" />
+                <span className={g.ativo ? 'bateia' : 'bateia off'} aria-hidden="true" />
                 <span className="label">{g.nome}</span>
                 {!g.ativo ? (
-                  <Pause size={13} className="paused-icon" aria-label="pausado" />
+                  <span className="paused-tag">pausado</span>
                 ) : g.novas > 0 ? (
-                  <span className="count" aria-label={`${g.novas} novas`}>
+                  <span className="count pepita" aria-label={`${g.novas} novas`}>
                     {g.novas}
                   </span>
                 ) : null}

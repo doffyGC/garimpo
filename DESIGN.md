@@ -2,54 +2,80 @@
 name: Garimpo
 description: Monitoramento de licitações do PNCP, com triagem densa e aderência por produto.
 colors:
-  ink: "#1f2328"
-  ink-secondary: "#5c6166"
-  ink-tertiary: "#6f757b"
-  paper: "#ffffff"
-  sidebar-paper: "#f7f7f6"
-  hover-wash: "#f0f0ee"
-  active-wash: "#e9e9e6"
-  subtle-wash: "#fafaf9"
-  hairline: "#e7e7e4"
-  hairline-strong: "#d3d3cf"
-  action-blue: "#2563eb"
-  action-blue-hover: "#1d4fd7"
-  action-blue-soft: "#eef3fe"
-  action-blue-text: "#1d4ed8"
-  keyboard-cursor: "#f1f5fd"
-  match-highlight: "#fff2b8"
-  interest-green: "#1f7a4d"
-  interest-green-soft: "#ebf6f0"
-  caution-amber: "#9a4a06"
-  caution-amber-soft: "#fdf4e6"
-  caution-amber-line: "#f0d2a4"
-  slow-amber-dot: "#d98a1e"
-  alarm-red: "#c0262d"
-  alarm-red-soft: "#fdeeee"
-  seen-gray-dot: "#b9bcc0"
-  toast-graphite: "#24272b"
-  toast-link: "#9fbcff"
-  nugget-gold: "#f2b632"
+  areia: "#f7f5ef"
+  areia-funda: "#efeadd"
+  surface: "#ffffff"
+  surface-2: "#fbfaf6"
+  hover: "#efebe1"
+  active: "#e7e1d3"
+  border: "#e3ddd0"
+  border-strong: "#cdc5b3"
+  ink: "#172120"
+  text-2: "#56605c"
+  text-3: "#636b67"
+  petroleo: "#145c55"
+  petroleo-hover: "#0e4842"
+  petroleo-soft: "#e2eeeb"
+  petroleo-line: "#b9d3cd"
+  petroleo-text: "#0f554e"
+  side-bg: "#0f2c29"
+  side-text: "#e8eee9"
+  side-text-2: "#a7bcb6"
+  ouro: "#d6a024"
+  ouro-claro: "#f5e2a8"
+  ouro-soft: "#fbf1d3"
+  ouro-line: "#e8c870"
+  ouro-text: "#7f5a06"
+  ouro-on-dark: "#ecc35f"
+  ouro-ink: "#241a02"
+  terra: "#b23c1c"
+  barro: "#7a4a33"
+  warn-soft: "#fbf0dc"
+  warn-line: "#ecd3a3"
+  warn-text: "#7a4a06"
+  danger: "#b42318"
+  danger-soft: "#fceeec"
+  status-ok: "#4fbf7f"
+  status-vista: "#b8b2a3"
+  status-lento: "#e3a33a"
+  status-fora: "#e5604a"
 typography:
+  display:
+    fontFamily: "Schibsted Grotesk Variable, Inter Variable, system-ui, sans-serif"
+    fontSize: "36px"
+    fontWeight: 650
+    lineHeight: 1.1
+    letterSpacing: "-0.025em"
   headline:
-    fontFamily: "Inter Variable, system-ui, -apple-system, Segoe UI, sans-serif"
-    fontSize: "28px"
+    fontFamily: "Schibsted Grotesk Variable, Inter Variable, system-ui, sans-serif"
+    fontSize: "30px"
     fontWeight: 650
-    lineHeight: 1.2
-    letterSpacing: "-0.015em"
-    fontFeature: "'cv11', 'ss01'"
-  title-lg:
-    fontFamily: "Inter Variable, system-ui, -apple-system, Segoe UI, sans-serif"
-    fontSize: "22px"
-    fontWeight: 650
-    lineHeight: 1.2
+    lineHeight: 1.15
     letterSpacing: "-0.02em"
   title:
+    fontFamily: "Schibsted Grotesk Variable, Inter Variable, system-ui, sans-serif"
+    fontSize: "19px"
+    fontWeight: 650
+    lineHeight: 1.3
+    letterSpacing: "-0.015em"
+  numeral-lg:
+    fontFamily: "Schibsted Grotesk Variable, Inter Variable, system-ui, sans-serif"
+    fontSize: "34px"
+    fontWeight: 700
+    lineHeight: 1
+    letterSpacing: "-0.02em"
+  numeral:
+    fontFamily: "Schibsted Grotesk Variable, Inter Variable, system-ui, sans-serif"
+    fontSize: "21px"
+    fontWeight: 700
+    lineHeight: 1
+    letterSpacing: "-0.02em"
+  body-lg:
     fontFamily: "Inter Variable, system-ui, -apple-system, Segoe UI, sans-serif"
     fontSize: "16px"
-    fontWeight: 600
+    fontWeight: 400
     lineHeight: 1.5
-    letterSpacing: "-0.015em"
+    fontFeature: "'cv11', 'ss01'"
   body:
     fontFamily: "Inter Variable, system-ui, -apple-system, Segoe UI, sans-serif"
     fontSize: "14px"
@@ -61,302 +87,326 @@ typography:
     fontSize: "13px"
     fontWeight: 400
     lineHeight: 1.5
+    fontFeature: "'cv11', 'ss01'"
   label:
     fontFamily: "Inter Variable, system-ui, -apple-system, Segoe UI, sans-serif"
     fontSize: "12px"
-    fontWeight: 500
+    fontWeight: 600
     lineHeight: 1.5
+    fontFeature: "'cv11', 'ss01'"
+  data:
+    fontFamily: "Inter Variable, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontSize: "13px"
+    fontWeight: 600
+    lineHeight: 1.5
+    fontFeature: "'cv11', 'ss01', 'tnum'"
 rounded:
-  xs: "4px"
+  xs: "3px"
+  sm: "4px"
   md: "6px"
-  pop: "8px"
+  menu: "8px"
   lg: "10px"
-  pill: "10px"
+  full: "9999px"
 spacing:
-  hair: "2px"
-  xs: "4px"
+  2xs: "4px"
+  xs: "6px"
   sm: "8px"
-  md: "12px"
-  lg: "16px"
-  xl: "24px"
-  2xl: "32px"
-  page-x: "40px"
+  md: "14px"
+  lg: "18px"
+  xl: "22px"
+  2xl: "36px"
+  page-x: "44px"
 components:
-  button:
-    backgroundColor: "{colors.paper}"
+  button-primary:
+    backgroundColor: "{colors.petroleo}"
+    textColor: "{colors.surface}"
+    typography: "{typography.body-sm}"
+    rounded: "{rounded.md}"
+    padding: "5px 13px"
+    height: "34px"
+  button-primary-hover:
+    backgroundColor: "{colors.petroleo-hover}"
+  button-secondary:
+    backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
     typography: "{typography.body-sm}"
     rounded: "{rounded.md}"
-    padding: "5px 12px"
-    height: "32px"
-  button-hover:
-    backgroundColor: "{colors.hover-wash}"
-  button-primary:
-    backgroundColor: "{colors.action-blue}"
-    textColor: "{colors.paper}"
-    typography: "{typography.body-sm}"
-    rounded: "{rounded.md}"
-    padding: "5px 12px"
-    height: "32px"
-  button-primary-hover:
-    backgroundColor: "{colors.action-blue-hover}"
+    padding: "5px 13px"
+    height: "34px"
+  button-secondary-hover:
+    backgroundColor: "{colors.hover}"
   button-ghost:
     backgroundColor: "transparent"
-    textColor: "{colors.ink-secondary}"
+    textColor: "{colors.petroleo-text}"
     rounded: "{rounded.md}"
-    padding: "5px 12px"
+    padding: "5px 13px"
+  button-ghost-hover:
+    backgroundColor: "{colors.petroleo-soft}"
   button-danger-solid:
-    backgroundColor: "{colors.alarm-red}"
-    textColor: "{colors.paper}"
+    backgroundColor: "{colors.danger}"
+    textColor: "{colors.surface}"
     rounded: "{rounded.md}"
-    padding: "5px 12px"
-  icon-button:
-    backgroundColor: "transparent"
-    textColor: "{colors.ink-secondary}"
+    padding: "5px 13px"
+  triage-interessa:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.text-2}"
+    typography: "{typography.body-sm}"
     rounded: "{rounded.md}"
-    size: "30px"
-  icon-button-interesting:
-    backgroundColor: "{colors.interest-green-soft}"
-    textColor: "{colors.interest-green}"
+    padding: "0 10px"
+    height: "30px"
+  triage-interessa-hover:
+    backgroundColor: "{colors.petroleo-soft}"
+    textColor: "{colors.petroleo-text}"
+  triage-interessa-pressed:
+    backgroundColor: "{colors.petroleo}"
+    textColor: "{colors.surface}"
+  triage-descarta:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.text-2}"
+    typography: "{typography.body-sm}"
+    rounded: "{rounded.md}"
+    padding: "0 10px"
+    height: "30px"
+  triage-descarta-hover:
+    backgroundColor: "{colors.hover}"
+    textColor: "{colors.ink}"
   input:
-    backgroundColor: "{colors.paper}"
+    backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
     typography: "{typography.body}"
     rounded: "{rounded.md}"
     padding: "6px 10px"
-    height: "34px"
+    height: "36px"
+  tag-termo:
+    backgroundColor: "{colors.ouro-soft}"
+    textColor: "{colors.ouro-text}"
+    rounded: "{rounded.sm}"
+    padding: "0 2px 0 7px"
+  tag-excluido:
+    backgroundColor: "{colors.hover}"
+    textColor: "{colors.text-2}"
+    rounded: "{rounded.sm}"
+    padding: "0 2px 0 7px"
+  mark-termo:
+    backgroundColor: "{colors.ouro-claro}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.xs}"
+    padding: "0 2px"
+  count-pepita:
+    backgroundColor: "{colors.ouro}"
+    textColor: "{colors.ouro-ink}"
+    typography: "{typography.label}"
+    rounded: "{rounded.lg}"
+    padding: "0 7px"
+    height: "19px"
   nav-link:
     backgroundColor: "transparent"
-    textColor: "{colors.ink}"
+    textColor: "{colors.side-text}"
     typography: "{typography.body}"
     rounded: "{rounded.md}"
-    padding: "5px 10px"
-    height: "32px"
+    padding: "6px 10px"
+    height: "34px"
   nav-link-active:
-    backgroundColor: "{colors.active-wash}"
-  count-badge:
-    backgroundColor: "{colors.action-blue-soft}"
-    textColor: "{colors.action-blue-text}"
-    typography: "{typography.label}"
-    rounded: "{rounded.pill}"
-    padding: "0 7px"
-  chip:
-    backgroundColor: "{colors.hover-wash}"
+    backgroundColor: "rgb(255 255 255 / 11%)"
+    textColor: "{colors.side-text}"
+  verdict-card:
+    backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
-    typography: "{typography.label}"
-    rounded: "{rounded.xs}"
-    padding: "1px 7px"
-  toggle-selected:
-    backgroundColor: "{colors.action-blue-soft}"
-    textColor: "{colors.action-blue-text}"
-    rounded: "{rounded.md}"
-    padding: "4px 10px"
-  banner-pncp:
-    backgroundColor: "{colors.caution-amber-soft}"
-    textColor: "{colors.caution-amber}"
-    typography: "{typography.body-sm}"
-    rounded: "{rounded.md}"
-    padding: "10px 14px"
+    rounded: "{rounded.lg}"
+    padding: "18px 20px"
+  urgent-band:
+    backgroundColor: "{colors.areia-funda}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.lg}"
+    padding: "18px 20px 6px"
+  editor-preview:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.lg}"
+    padding: "18px"
+    width: "340px"
   toast:
-    backgroundColor: "{colors.toast-graphite}"
-    textColor: "#f4f4f3"
+    backgroundColor: "{colors.side-bg}"
+    textColor: "{colors.side-text}"
     typography: "{typography.body-sm}"
-    rounded: "{rounded.pop}"
-    padding: "9px 10px 9px 14px"
-  menu-pop:
-    backgroundColor: "{colors.paper}"
-    rounded: "{rounded.pop}"
-    padding: "4px"
-    width: "220px"
-  dialog:
-    backgroundColor: "{colors.paper}"
-    rounded: "{rounded.lg}"
-    padding: "22px"
-    width: "440px"
-  aside-panel:
-    backgroundColor: "{colors.paper}"
-    rounded: "{rounded.lg}"
-    padding: "16px"
-    width: "300px"
+    rounded: "{rounded.menu}"
+    padding: "10px 10px 10px 16px"
 ---
 
 # Design System: Garimpo
 
 ## Overview
 
-**Creative North Star: "A Mesa do Analista"**
+**Creative North Star: "Garimpo sóbrio"**
 
-Garimpo is the category's standard (sidebar, table, light ground) executed at Notion's level of finish: calm, legible, and forgiving to a first-time user, yet dense enough for someone who triages all day. Nothing performs. The interface is white paper, near-black ink, warm-neutral grays, and one blue that means "act here" or "this is new". Numbers live in sentences and table cells, never in metric cards.
+Garimpo is sifting thousands of PNCP notices to find what is worth gold, built as a sober work tool. The analyst spends the whole day here, so almost everything is calm: a light sand workspace, white working surfaces with sand hairlines, a dark petroleum-green sidebar, and petroleum for every action and selection. Gold appears in exactly one situation: where the product delivers value, i.e. what matched. A screen read from across the room should show gold only on matched terms, matched items, and counts of new matches.
 
-Density comes from a single results table rather than stacked panels: each row carries the object, the agency, and a one-line explanation of why it matched, so the analyst decides without opening the record. Depth is almost absent. Hairline 1px borders and gray washes do the structuring; shadows exist only on things that float above the page (menus, dialogs, toasts, the mobile drawer).
+Density is high but legible: lists and tables with 14px Inter body, tabular figures for every date, value and count, and Schibsted Grotesk (the newspaper and diário-oficial grotesque, where editais are published) for headings and the big numerals the eye hunts for, chiefly the deadline countdown. Every screen is shaped by triage: decide, then move on. Hoje leads with what closes soon; the detail page opens on a verdict; the editor shows live what a garimpo would find.
 
-The system rejects metric cards as structure, loud status pills, and a spreadsheet-like grid. Status is a colored dot plus a word.
+The world replaced an earlier white-gray-one-blue SaaS look that the user found bland and unintuitive. It refuses that look, metric-card dashboards, and mining ornament. The metaphor lives in the words ("Nada novo na peneira", "Peneira limpa") and in one signature, the pepitas meter, not in decoration.
 
 **Key Characteristics:**
-- One accent (action blue) for action, selection, focus and "nova"; everything else is neutral or semantic.
-- Inter Variable everywhere, with tabular numerals for dates, values and counts.
-- Hairline borders and gray washes instead of cards and shadows.
-- Status as dot + text; deadline urgency as text color, not as badges.
-- Full keyboard triage on the results table (j/k, i, d, Enter) with undo on every mark.
-- Portuguese (Brazil), direct and close: "Tudo triado por aqui", "Licitação descartada." + Desfazer.
+- Sand workspace, white surfaces, petroleum sidebar and actions; gold only for matches.
+- Schibsted Grotesk for headings and big numerals; Inter for UI and data with tabular figures.
+- The pepitas meter: one grain per item, gold when the item matches.
+- Deadline as a big number, colored terra at ≤3 days and barro at 4–7.
+- Named triage buttons on every row, mirrored by j/k/i/d/Enter.
+- Flat at rest; shadow only on floating layers.
+- Portuguese, direct and close, like an experienced colleague.
 
 ## Colors
 
-A near-monochrome warm-neutral palette with one working blue and a small, strictly semantic set of green, amber and red.
+Three materials and one metal: sand to work on, petroleum to act with, gold for what was found, and two earth tones that only ever mean "deadline".
 
 ### Primary
-- **Action Blue** (`action-blue`): primary buttons, focus outline (2px, 2px offset), focused-input ring (3px at 18% alpha), the "nova" status dot, unread notification dot, checkbox accent. Its hover is **Action Blue Deep** (`action-blue-hover`).
-- **Action Blue Soft / Text** (`action-blue-soft`, `action-blue-text`): the count badge for new items, selected toggles (UF, modalidade), and links. Link text always uses the text variant for AA contrast on white.
-- **Keyboard Cursor Wash** (`keyboard-cursor`): background of the row under the keyboard cursor, paired with an inset 1px ring (`#c6d5f6`).
+- **Petróleo** (petroleo): primary buttons, the pressed Interessa state, selected toggles, active tab underline, focus ring, caret, checkbox accent, input focus border. Hover deepens to **Petróleo Fundo** (petroleo-hover). **Petróleo Claro** (petroleo-soft) washes the keyboard cursor row, ghost-button hover and the Interessa hover; **Petróleo Linha** (petroleo-line) outlines those washes. **Petróleo Texto** (petroleo-text) is the link and garimpo-reference color.
+- **Petróleo Noturno** (side-bg): the sidebar, the mobile top bar, the auth background and the toast. Text on it is **Areia Clara** (side-text) and **Líquen** (side-text-2); white overlays at 6%, 9% and 11% give hover, hairline and active.
 
-### Secondary (semantic only)
-- **Interest Green** (`interest-green`, `interest-green-soft`): "interessante" dot, pressed star button, "combina" item tag, PNCP "normal" dot.
-- **Caution Amber** (`caution-amber`, `caution-amber-soft`, `caution-amber-line`): PNCP unstable banner, "proxima" deadline text, pending invites. **Slow Amber Dot** (`slow-amber-dot`) is the PNCP "lento" dot.
-- **Alarm Red** (`alarm-red`, `alarm-red-soft`): critical deadline text, PNCP "fora do ar" dot, destructive actions, form errors.
+### Secondary
+- **Ouro** (ouro): the gold grain of the pepitas meter, the count of new matches (count pepita, tab counts), the "nova" dot before an object line. Dark text on it is **Ouro Tinta** (ouro-ink).
+- **Ouro Claro** (ouro-claro): the highlight behind a matched term (mark) wherever a term is shown in context.
+- **Ouro Suave / Ouro Linha / Ouro Texto** (ouro-soft, ouro-line, ouro-text): the keyword tag in the editor and the big preview count. **Ouro Noturno** (ouro-on-dark) is gold on petroleum: the toast's Desfazer and the sidebar focus ring.
+
+### Tertiary
+- **Terra** (terra): critical deadline, ≤3 days. Countdown numerals and the "encerram em até 3 dias" sentence on Hoje. Nothing else.
+- **Barro** (barro): near deadline, 4–7 days. Countdown numerals only.
 
 ### Neutral
-- **Ink** (`ink`): body text, headings, active tab underline, the logo tile.
-- **Ink Secondary** (`ink-secondary`): metadata, table headers, help text, agency names, the "Porque" line.
-- **Ink Tertiary** (`ink-tertiary`): closed deadlines, paused garimpos, search icon.
-- **Paper** (`paper`) for the main canvas; **Sidebar Paper** (`sidebar-paper`) for the sidebar and auth background.
-- **Hover / Active / Subtle Washes** (`hover-wash`, `active-wash`, `subtle-wash`): hover, current nav item, table row hover. Washes, not borders, signal state.
-- **Hairline** (`hairline`) for every divider and table rule; **Hairline Strong** (`hairline-strong`) for control borders (buttons, inputs, toggles, kbd).
-- **Seen Gray Dot** (`seen-gray-dot`): the "vista" dot, and the 1.5px ring of the hollow "descartada" dot.
-- **Match Highlight** (`match-highlight`): the `<mark>` behind matched terms, in the Porque line and in item descriptions.
-- **Toast Graphite** (`toast-graphite`) with **Toast Link** (`toast-link`): the one dark surface, reserved for the toast.
-- **Nugget Gold** (`nugget-gold`): the nugget in the logo mark only. Not a UI color.
+- **Areia** (areia): page background. **Areia Funda** (areia-funda): the "Encerram nos próximos 7 dias" band, the one tinted region on Hoje.
+- **Branco** (surface) and **Areia Branca** (surface-2): working surfaces, table header fill, row hover.
+- **Hover / Active** (hover, active): neutral washes for secondary buttons, menus, icon buttons.
+- **Borda / Borda Forte** (border, border-strong): hairlines between rows and around cards; input and secondary-button strokes.
+- **Tinta** (ink), **Texto 2** (text-2), **Texto 3** (text-3): primary, secondary and tertiary text. Text 3 stays above AA on sand.
+- **Status dots** (status-ok, status-vista, status-lento, status-fora): result status and PNCP health. Warning surfaces use warn-soft / warn-line / warn-text (the PNCP banner); errors use danger / danger-soft.
 
 ### Named Rules
-**The One Blue Rule.** Blue means action, focus, selection or "nova". It never decorates, never fills a header, never colors a chart.
+**The Only-What-Matched Rule.** Gold marks only what matched a garimpo: matched terms, matched items (gold grains), and counts of new matches. Never a button, a heading, a border, a brand flourish or a "premium" highlight. If gold appears, a match must be under it.
 
-**The Semantic Only Rule.** Green, amber and red appear only to carry a state (interest, PNCP health, deadline urgency, danger). There is no secondary brand color.
+**The Deadline Earth Rule.** Terra means ≤3 days to close, barro means 4–7 days. They are never used for errors (errors are danger red) or decoration.
+
+**The Petroleum Acts Rule.** Every action, selection and focus is petroleum. There is no second action color.
 
 ## Typography
 
-**Display Font:** none; the system has no display tier.
-**Body Font:** Inter Variable (self-hosted via `@fontsource-variable/inter`), with system-ui, -apple-system, Segoe UI fallback.
+**Display Font:** Schibsted Grotesk Variable (with Inter Variable, system-ui)
+**Body Font:** Inter Variable (with system-ui, -apple-system, Segoe UI), features cv11 and ss01
 
-**Character:** One variable family at intermediate weights (450, 550, 650) for fine hierarchy without size jumps. Character variants `cv11` and `ss01` are on globally. Headings use -0.015em tracking and `text-wrap: balance`.
+**Character:** a newspaper grotesque for the voice of the page and the numbers that decide, paired with a neutral workhorse for dense data. h1–h3 are always Schibsted with text-wrap: balance.
 
 ### Hierarchy
-- **Headline** (650, 28px, 1.2; 24px under 860px): page titles, such as the garimpo name.
-- **Title Large** (650, 22px, 1.2, -0.02em): auth card titles and the big deadline in the detail aside.
-- **Title** (600, 16px): section headings, empty-state titles, dialog titles.
-- **Body** (400, 14px, 1.5): default text, nav links, inputs, the results object line (550; 650 when the row is "nova", 450 when discarded). The lede is capped at 70ch and the object line at 62ch.
-- **Body Small** (13px): buttons (550), tabs (500), table cells, banner, menus, form labels (550).
-- **Label** (12px): table headers (500, secondary ink), count badges (600), sidebar section heading (550), the Porque line, cell sub-lines, hints. Sentence case, never uppercase, never tracked.
+- **Display** (650, 36px, 1.1; 29px under 860px): the Hoje greeting only ("Boa tarde, Marina").
+- **Headline** (650, 30px, 1.15; 25px under 860px): page titles and the licitação title on detail (max 34ch).
+- **Title** (650, 19px): section headings (feed sections, detail sections); 16px for form-section and dialog headings; list titles in Schibsted 16px.
+- **Numeral** (700, 21px, 1): the countdown in feed rows and tables; 17–18px in the preview list and on mobile.
+- **Numeral Large** (700, 34px, 1; 28px under 860px): the verdict's deadline, value and aderência; 38px for the editor preview count.
+- **Body** (400, 14px, 1.5): default UI text; object lines at 600, 650 when new. Lede at 16px, max 72ch.
+- **Body Small** (13px): tables, buttons, meta lines.
+- **Label** (600, 12px): verdict labels, table headers (550), sub-lines, the porque line. Sentence case, no tracking.
 
 ### Named Rules
-**The Tabular Figures Rule.** Every date, currency value and count uses `font-variant-numeric: tabular-nums`, so columns of numbers align.
+**The Tabular Data Rule.** Every value, date, item number, quantity and count uses tabular figures (.num or font-variant-numeric: tabular-nums) so columns align.
 
-**The Weight Not Size Rule.** Row state is expressed by weight (650 nova, 550 normal, 450 descartada), not by size or color badges.
+**The Big Number Rule.** The number that decides (days left, value, matched items) is set in Schibsted at numeral size; its unit is small Inter beside it ("4 dias", "2 de 3 itens").
 
 ## Layout
 
-Two-column shell: a sticky sidebar (248px, full viewport height, own scroll) and a main column. Pages cap at 1180px with 32px/40px/64px padding (top/sides/bottom); forms and narrow pages cap at 760px. Detail pages use a 1fr + 300px grid with a 40px gap and a sticky aside (top 24px).
+App shell: a 252px sticky sidebar plus a main column; pages cap at 1200px (780px for narrow pages) with 36px / 44px / 72px padding. Rhythm is hairline-separated rows rather than boxes: feed rows are a four-column grid (64px countdown, flexible object, 112px value, triage) with 18px gaps and 16px vertical padding; sections sit 34–36px apart.
 
-Spacing rhythm is small and even: 4, 8, 12, 16, 24, 32px, with 2px for tight icon groups. Table cells pad 12px 10px; list rows 14px 4px. Form sections are a 220px label column beside the fields, 28px vertical padding, separated by hairlines.
+**Hoje.** Greeting, one sentence with counts (critical count in terra), the PNCP banner if unstable, then the sand band "Encerram nos próximos 7 dias" (sorted by deadline, garimpo named on each row), then one section per active garimpo with up to three new rows, a bateia mark, its gold count and "Abrir garimpo". No KPI tiles.
 
-**Responsive behavior:**
-- **At 1100px or below:** the detail grid collapses to one column with the aside moved above the content (static, not sticky). The results table drops the UF and Modalidade columns and shows them as a sub-line under the object; the remaining columns narrow (prazo 112, valor 104, status 92, ações 68) and headers wrap.
-- **At 860px or below:** the sidebar becomes an off-canvas drawer (min(300px, 86vw), slides in over 240ms with the ease-out curve, 25% black scrim), and a sticky 52px top bar appears. Page padding drops to 20px/16px. The results table becomes a list: the object spans the row, then deadline, value, status and actions share one line. Page header stacks, form sections and two-column rows go single-column, tabs wrap, keyboard hints hide.
+**Resultados.** Tabs by status with counts, toolbar (search, filters, keyboard hint), then a fixed-layout table: object (with nova dot, sub-line and porque line), UF, modalidade, prazo, valor, triage.
+
+**Detalhe.** Breadcrumb, title, órgão line, then the verdict card, then items (matched first), then two columns: Dados and Arquivos.
+
+**Editor.** Form sections (200px label column + fields) beside a 340px sticky preview, 40px gap.
+
+**Breakpoints.**
+- **≤1180px:** the editor preview drops below the form and stops being sticky.
+- **≤1100px:** results table hides UF and modalidade (they move into the sub-line) and stacks the triage buttons; the verdict becomes three equal cells with actions on their own row; detail columns stack; feed rows put triage under the object.
+- **≤860px:** the sidebar becomes an off-canvas drawer (min(300px, 86vw)) under a 54px petroleum top bar; page padding 22px / 16px; the verdict is two columns and not sticky; feed rows are countdown + object, with value and triage below; the results table becomes a list (object on top, prazo · valor · triage on one line); the keyboard hint is hidden.
 
 ## Elevation & Depth
 
-Flat by default. Structure comes from 1px hairlines and gray washes. One shadow, **Pop**, is used for everything that floats; the auth form carries a near-invisible 1px lift.
+Flat at rest. Depth comes from tonal layering: sand page, white surfaces, the deeper sand band, the dark petroleum sidebar. Shadows exist only on layers that float.
 
 ### Shadow Vocabulary
-- **Pop** (`0 1px 2px rgb(15 15 15 / 6%), 0 8px 24px rgb(15 15 15 / 10%)`): menus, dialogs, toast, and the mobile drawer.
-- **Resting Lift** (`0 1px 2px rgb(15 15 15 / 4%)`): the auth form card only.
+- **Pop** (`box-shadow: 0 1px 2px rgb(23 33 32 / 8%), 0 10px 28px rgb(23 33 32 / 14%)`): menus, dialogs, toast, the open mobile drawer.
+- **Verdict hairline** (`box-shadow: 0 1px 2px rgb(23 33 32 / 5%)`): the sticky verdict card, so it reads above content scrolling under it.
+- **Auth lift** (`box-shadow: 0 2px 4px rgb(0 0 0 / 12%), 0 18px 40px rgb(0 0 0 / 22%)`): the sign-in form on petroleum.
 
 ### Named Rules
-**The Float-Only Shadow Rule.** A surface gets a shadow only if it sits above the page (popover, dialog, toast, drawer). Panels, tables, banners and lists stay flat.
+**The Float-Only Shadow Rule.** If it does not float over other content, it has no shadow. Cards, rows and bands separate by tone and hairline.
 
 ## Shapes
 
-Gentle, uniform corners. Controls and nav items use 6px; floating menus and the toast 8px; containers that hold a group (dialog, auth form, detail aside) 10px. Small inline things (chips, tags, kbd, mark, focus outline) use 2–4px. Count badges are fully rounded at their 18px height. Status dots are 8px circles; "descartada" is a hollow ring. Keycaps (`kbd`) have a 2px bottom border to read as physical keys.
+Gently rounded, never pill-shaped buttons: 6px for buttons, inputs, toggles, nav links and the cursor row; 10px for the larger containers (verdict card, sand band, items table, editor preview, dialog); 8px for menus and the toast; 4px for chips, tags and kbd; 3px for the term highlight. Counts are 19px-high rounded pills. Lines are 1px hairlines; the only 2px line is the active tab underline. The one organic shape is the pepita grain: a 10px blob with irregular border-radius that varies every third grain, so a row of grains looks found, not manufactured.
 
 ## Components
 
 ### Buttons
-Quiet and compact.
-- **Shape:** 6px radius, min-height 32px (40px for the large auth variant), 13px at weight 550, icon gap 6px.
-- **Default:** white with a strong-hairline border; hover fills with the hover wash. Transitions are 120ms on background and border.
-- **Primary:** action blue fill, white text; hover deepens. One primary per view.
-- **Ghost:** transparent, secondary ink; hover wash + ink.
-- **Danger:** red text on default; hover gets the soft red fill. **Danger Solid** (red fill) is reserved for the confirming button inside a destructive dialog.
-- **Icon button:** 30px square, transparent, secondary ink, hover active wash. Pressed star turns green on the soft green fill; pressed discard turns ink on the active wash.
+- **Shape:** gently rounded (6px), 34px min height, 13px semibold label, optional 14–15px Lucide icon.
+- **Primary:** petroleum fill, white text; hover deepens. One per view at most.
+- **Secondary:** white with a strong sand stroke; hover sand wash.
+- **Ghost:** transparent, petroleum text; hover petroleum-soft wash ("Ver no PNCP").
+- **Danger / Danger solid:** red text or red fill, for destructive confirmations only.
+- **Press:** translate 1px down on :active. Disabled at 55% opacity.
 
-### Results Table (signature)
-The center of the product. Fixed layout, no vertical rules, no zebra striping, hairline between rows, 12px 10px cells, 13px text.
-- **Object cell:** the object as a 14px link, the agency as a 12px secondary sub-line, then the Porque line.
-- **Prazo:** relative text ("Em 2 dias") in 550, colored by urgency (critica red, proxima amber, encerrada tertiary at 450), with the absolute date beneath in tabular figures.
-- **Valor:** right-aligned, tabular, compact ("R$ 1,2 mi").
-- **Actions:** star (interessante) and X (descartar) icon buttons, right-aligned.
-- **States:** row hover uses the subtle wash; the keyboard cursor row uses the cursor wash and inset blue ring. A row leaving the current tab fades and slides 12px right over 200ms.
+### Triage Buttons
+The main action of every row, always named so beginners never need the shortcuts.
+- **Interessa:** star icon + "Interessa", 30px, white with sand hairline, text-2. Hover: petroleum-soft wash, petroleum line and text. Pressed (aria-pressed): petroleum fill, white text, filled star, label becomes "Interessante".
+- **Descartar:** X icon + "Descartar"; hover sand wash with ink text. When discarded the label becomes "Restaurar" with a rotate icon. A toast with "Desfazer" (gold on petroleum) follows each decision.
+- In the verdict card they grow to 36px and 14px text.
 
-### Porque line and Destacar
-Every result explains its match: "Combinou com `notebook`, `monitor` · 2 de 3 itens", 12px secondary ink, matched terms in the yellow match highlight (2px radius, 0 2px padding). In the detail page, Destacar applies the same highlight to matching terms inside item descriptions, accent-insensitive.
+### Pepitas Meter (signature)
+One grain per item of the licitação, up to 10 (beyond that the gold share is scaled to 10). A grain is gold (with a faint inner highlight and a darker gold rim) when that item matches the garimpo, an empty sand-stroked ring when not. It appears in the porque line of every row, at 11px in the verdict's aderência cell, and as a per-row marker in the detail items table. It carries role="img" and an aria-label ("2 de 3 itens combinam").
 
-### StatusLabel
-An 8px dot plus the word, 13px, 7px gap. Nova: blue. Interessante: green. Vista: gray. Descartada: hollow gray ring. Never a filled pill.
+### Porque Line
+Under each object: the pepitas, then the matched terms each wrapped in a gold highlight, then "· **2 de 3** itens". It answers "why did this appear?" on every row. Matching follows one rule everywhere: a term must start a word ("computador" matches "computadores", not "microcomputador"), ignoring case and accents.
 
-### Tabs
-Text tabs on a hairline baseline: 13px weight 500, secondary ink; the selected tab turns ink with a 2px ink underline. Each tab carries a count badge; only the "Novas" count is blue, and only when non-zero; the rest are muted.
+### Countdown (Contagem)
+The deadline as a big Schibsted number with a small unit: "4 dias", or "Hoje". Ink by default, terra at ≤3 days, barro at 4–7, text-3 for "Encerrada", "Sem prazo" when absent. It is the leftmost column of every Hoje row and the first cell of the verdict.
 
-### Count Badge
-12px weight 600 tabular, blue text on blue soft, 18px tall, fully rounded. The muted variant is secondary ink on transparent. Used in the sidebar and in tabs.
+### Verdict Card
+The detail page starts with the decision. A white 10px card with a hairline, sticky at 12px from the top on desktop: Propostas até (large countdown + exact date), Valor estimado (large numeral, plus the value of matched items when smaller), Aderência a [garimpo] (large "2 de 3 itens" + pepitas), then triage buttons and "Ver no PNCP" right-aligned. Labels are 12px text-2 above each number.
+
+### Hoje Sand Band
+The "Encerram nos próximos 7 dias" section sits on areia-funda with 10px corners and 18px / 20px padding; row hairlines darken to match the sand and hover lightens rows with a 45% white wash. It is the only tinted region on Hoje and holds only rows that close within seven days.
+
+### Editor Preview
+"O que ele acharia agora": a white 10px panel beside the form, live (aria-live). It shows the count of open licitações that would match as a 38px gold-text numeral, then up to four rows (countdown + object + porque line with one term), "e mais N", and a note naming the data base. While refetching, the count fades to 55%. Empty states coach the next step ("Tente tirar um estado...").
 
 ### Inputs / Fields
-- **Style:** white, strong-hairline border, 6px radius, min-height 34px, 14px text, placeholder `#8a9096`.
-- **Hover:** border darkens to `#b9b9b4`.
-- **Focus:** border turns blue with a 3px blue ring at 18% alpha (no outline).
-- **Error:** red border; message in 12px red below. Help text 12px secondary.
-- **Labels:** 13px weight 550 above the control, 6px gap.
+- **Style:** white, 1px strong sand stroke, 6px, 36px high, 14px text; hover darkens the stroke.
+- **Focus:** petroleum border plus a 3px petroleum ring at 16%.
+- **Error:** danger border, 12px danger message below.
+- **Tag input:** keyword tags in gold soft with gold line and gold text (they are the terms that will match); excluded terms in sand with strike-through. Enter or comma commits; Backspace removes the last.
+- **Toggles:** 6px outlined chips that fill petroleum when checked (UFs, modalidades).
 
-### TagInput
-Looks like an input (same border, radius, focus ring) holding gray tags (13px, 4px radius) with an 18px remove button. Enter or comma commits; Backspace on empty removes the last. The excluded-terms variant strikes the tag through.
-
-### Toggles and Chips
-Toggles (UF, modalidade) are 6px-radius bordered chips; selected becomes blue soft with blue text at 550. Read-only chips in lists are 12px on the hover wash, 4px radius; excluded terms are struck through.
-
-### PNCP Status
-- **Banner:** amber soft fill, amber line border, amber text, 6px radius, warning icon; leads with a bold verdict ("PNCP lento.") then the message and last sync time. Shown only when PNCP is not normal.
-- **Sidebar footer:** a status dot plus "PNCP normal / lento / fora do ar" and "Sincronizado há …" in 12px secondary.
-
-### Toasts with Undo
-A single graphite toast centered 24px above the bottom, 8px radius, Pop shadow, 13px light text, rising 8px into place over 260ms. Every triage mark produces one ("Licitação descartada.") with a **Desfazer** button in light blue. Auto-dismisses after 5s; a new toast replaces the old one. Announced via `aria-live="polite"`.
-
-### Menus and Dialogs
-- **Menu:** opened from an icon button; a 220px-min white popover, 4px inner padding, 8px radius, hairline border, Pop shadow. Items are 13px with optional 12px secondary sub-line, 5px radius, hover wash. Escape and outside click close it.
-- **Dialog:** native `<dialog>`, max 440px, 22px padding, 10px radius, Pop shadow, 28% black backdrop. Title 16px/600, explanation 13px secondary, then the form.
-
-### Navigation (Sidebar)
-Sidebar paper with a right hairline. Brand row (26px logo tile, "Garimpo" at 15px/650, company name 12px). Nav links are 32px tall, 16px icons in secondary ink, 6px radius; hover wash, active item gets the active wash and weight 550. A "Garimpos" group lists each garimpo with its new-count badge; paused ones show tertiary text and a pause icon. Footer holds PNCP status, the demo-data note, and the user row.
+### Navigation
+Petroleum sidebar: brand (logo + company), Hoje / Garimpos / Notificações / Equipe with 16px Lucide icons, then "Seus garimpos" with a bateia icon per garimpo and its gold count of new matches (paused garimpos dim with a "pausado" tag), and a footer with PNCP status dot, last sync, demo note and the user. Active link: 11% white overlay and semibold. Under 860px the sidebar becomes a drawer behind a petroleum top bar with a hamburger.
 
 ### Keyboard Triage
-On the results page: **j / ↓** next row, **k / ↑** previous, **i** toggle interessante, **d** toggle descartada, **Enter** open the detail. Arrow keys and Enter act only when focus is on the page body; shortcuts never fire inside inputs or with modifier keys; i/d act only after keyboard mode has started. The cursor row scrolls into view. The toolbar shows the shortcuts as keycaps (hidden on mobile), and every icon button's title names its key.
+On the results table: j / ↓ next row, k / ↑ previous, i marks Interessa, d Descartar, Enter opens the detail. Keyboard mode paints the cursor row petroleum-soft with a petroleum-line inset outline; decided rows leave with a 200ms fade and 12px slide. Shortcuts only act when focus is on the page body, and the hint uses kbd keys (sand stroke, 2px bottom border).
 
-### Empty, Loading, Error
-Empty states are centered text: a 16px/600 title in a direct voice ("Tudo triado por aqui"), a 46ch explanation, and at most one default button. Loading uses shimmering 12px skeleton bars in row rhythm. Errors use a soft red box with the message and a next step.
+### Status, Banner, Toast
+Status is a dot plus label (nova gold, interessante green, vista sand, descartada hollow ring). The PNCP banner is a warm warning strip with a triangle icon and the last sync time. The toast is petroleum, bottom-center, with a gold Desfazer, 5s life.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** keep blue for action, focus, selection and "nova" only (The One Blue Rule).
-- **Do** show status as an 8px dot plus a word, and deadline urgency as text color on the relative deadline.
-- **Do** explain every result with the Porque line and highlight matched terms with the yellow mark.
-- **Do** use tabular figures for every date, value and count.
-- **Do** structure with 1px hairlines and gray washes; give a shadow only to floating surfaces.
-- **Do** pair every triage action with a toast that offers Desfazer.
-- **Do** keep shortcuts working (j/k/i/d/Enter) and label icon buttons with their key in the title.
-- **Do** write in Brazilian Portuguese, direct and close, in sentence case: "3 novas de 6 encontradas."
+- **Do** reserve gold (ouro and its tints) for matched terms, matched items and counts of new matches.
+- **Do** show why every licitação appeared: pepitas, highlighted terms, "N de M itens".
+- **Do** put the deadline first, as a big number, terra at ≤3 days and barro at 4–7.
+- **Do** name the triage actions (Interessa, Descartar) on every row and mirror them with j/k/i/d/Enter.
+- **Do** use tabular figures for every number, date and value.
+- **Do** separate content with sand hairlines and tone; keep shadows for floating layers.
+- **Do** write in Portuguese, direct and close: "Achamos 3 licitações novas", "Peneira limpa".
 
 ### Don't:
-- **Don't** use metric or KPI cards as page structure; counts belong in the lede line, tabs and sidebar.
-- **Don't** use filled, saturated status pills or colored row backgrounds for status.
-- **Don't** add zebra striping or vertical grid lines to tables; it should never look like a spreadsheet.
-- **Don't** use colored side stripes (thick left borders) on rows, cards, banners or alerts.
-- **Don't** put small uppercase or tracked eyebrow labels above headings.
-- **Don't** introduce a second accent color or use the logo's gold in the UI.
-- **Don't** add shadows to panels, tables, banners or list rows.
+- **Don't** use gold outside matches: no gold buttons, headings, borders, badges for unrelated counts or brand accents.
+- **Don't** add side-stripe borders (a thick colored left or right edge) to rows, cards or banners.
+- **Don't** put eyebrow labels or uppercase kickers above headings.
+- **Don't** build screens out of metric cards; numbers live in sentences, rows and the verdict.
+- **Don't** add mining ornament (rock textures, nuggets as decoration, pickaxe illustrations); the metaphor is carried by words and the pepitas meter, and mining shapes stay limited to the logo and small monochrome wayfinding icons.
+- **Don't** introduce a second action color or a blue.
+- **Don't** use terra or barro for anything but deadlines.

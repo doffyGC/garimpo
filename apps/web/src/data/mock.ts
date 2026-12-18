@@ -10,6 +10,7 @@ import type {
   StatusPncp,
   Usuario,
 } from './types';
+import { combina } from './aderencia';
 
 /** ISO de daqui a `dias` dias, na hora indicada. Mantém os prazos sempre plausíveis. */
 function daqui(dias: number, hora = 9, minuto = 0): string {
@@ -135,6 +136,7 @@ const arquivosPadrao = [
 function lic(p: Partial<Licitacao> & Pick<Licitacao, 'id' | 'objeto' | 'orgao' | 'municipio' | 'uf'>): Licitacao {
   return {
     modalidade: 'Pregão - Eletrônico',
+    modalidadeId: 6,
     numeroCompra: '90012/2026',
     valorEstimado: null,
     publicadaEm: daqui(-3, 10),
@@ -187,6 +189,7 @@ export const licitacoes: Licitacao[] = [
     municipio: 'Joinville',
     uf: 'SC',
     modalidade: 'Dispensa de Licitação',
+    modalidadeId: 8,
     valorEstimado: 58_400,
     encerramentoEm: daqui(2, 17),
     itens: [
@@ -215,6 +218,7 @@ export const licitacoes: Licitacao[] = [
     municipio: 'São Paulo',
     uf: 'SP',
     modalidade: 'Concorrência - Eletrônica',
+    modalidadeId: 4,
     valorEstimado: 8_900_000,
     encerramentoEm: daqui(43, 14),
     itens: [
@@ -294,17 +298,116 @@ export const licitacoes: Licitacao[] = [
   }),
 ];
 
+/**
+ * Outras licitações abertas da demonstração, que nenhum garimpo pegou. Servem
+ * para a prévia do editor mostrar o filtro funcionando (inclusive exclusões).
+ */
+export const outrasAbertas: Licitacao[] = [
+  lic({
+    id: '18239038000187-1-000612/2026',
+    objeto: 'Aquisição de medicamentos da farmácia básica',
+    orgao: 'Prefeitura de Uberlândia',
+    municipio: 'Uberlândia',
+    uf: 'MG',
+    valorEstimado: 1_480_000,
+    encerramentoEm: daqui(12),
+    itens: [
+      { numero: 1, descricao: 'Dipirona sódica 500 mg', quantidade: 200_000, unidade: 'CP', valorUnitario: 0.12, combina: false },
+      { numero: 2, descricao: 'Losartana potássica 50 mg', quantidade: 150_000, unidade: 'CP', valorUnitario: 0.09, combina: false },
+    ],
+  }),
+  lic({
+    id: '87612825000116-1-000219/2026',
+    objeto: 'Gêneros alimentícios para a merenda escolar',
+    orgao: 'Prefeitura de Passo Fundo',
+    municipio: 'Passo Fundo',
+    uf: 'RS',
+    valorEstimado: 920_000,
+    encerramentoEm: daqui(8),
+    srp: true,
+    itens: [
+      { numero: 1, descricao: 'Arroz agulhinha tipo 1, 5 kg', quantidade: 6_000, unidade: 'PCT', valorUnitario: 28, combina: false },
+      { numero: 2, descricao: 'Feijão preto tipo 1, 1 kg', quantidade: 8_000, unidade: 'PCT', valorUnitario: 8, combina: false },
+    ],
+  }),
+  lic({
+    id: '82892308000105-1-000077/2026',
+    objeto: 'Pavimentação asfáltica de vias urbanas',
+    orgao: 'Prefeitura de Chapecó',
+    municipio: 'Chapecó',
+    uf: 'SC',
+    modalidade: 'Concorrência - Eletrônica',
+    modalidadeId: 4,
+    valorEstimado: 4_700_000,
+    encerramentoEm: daqui(33),
+  }),
+  lic({
+    id: '76208867000107-1-000330/2026',
+    objeto: 'Aquisição de tablets para os agentes comunitários de saúde',
+    orgao: 'Prefeitura de Maringá',
+    municipio: 'Maringá',
+    uf: 'PR',
+    valorEstimado: 312_000,
+    encerramentoEm: daqui(11),
+    itens: [
+      { numero: 1, descricao: 'Tablet 10", 4 GB RAM, 64 GB, 4G', quantidade: 240, unidade: 'UN', valorUnitario: 1_300, combina: false },
+    ],
+  }),
+  lic({
+    id: '88254875000160-1-000145/2026',
+    objeto: 'Serviço de limpeza e conservação predial',
+    orgao: 'Tribunal Regional do Trabalho da 4ª Região',
+    municipio: 'Porto Alegre',
+    uf: 'RS',
+    valorEstimado: 2_100_000,
+    encerramentoEm: daqui(16),
+    itens: [
+      { numero: 1, descricao: 'Posto de servente de limpeza, 44 h semanais', quantidade: 38, unidade: 'POSTO', valorUnitario: null, combina: false },
+      { numero: 2, descricao: 'Material de limpeza e higiene fornecido pela contratada', quantidade: 12, unidade: 'MÊS', valorUnitario: null, combina: false },
+    ],
+  }),
+  lic({
+    id: '87613477000150-1-000102/2026',
+    objeto: 'Impressoras laser e suprimentos de impressão',
+    orgao: 'Prefeitura de Pelotas',
+    municipio: 'Pelotas',
+    uf: 'RS',
+    modalidade: 'Dispensa de Licitação',
+    modalidadeId: 8,
+    valorEstimado: 47_800,
+    encerramentoEm: daqui(5, 16),
+    itens: [
+      { numero: 1, descricao: 'Impressora laser monocromática', quantidade: 14, unidade: 'UN', valorUnitario: 1_900, combina: false },
+      { numero: 2, descricao: 'Toner compatível', quantidade: 80, unidade: 'UN', valorUnitario: 265, combina: false },
+    ],
+  }),
+  lic({
+    id: '87613618000104-1-000058/2026',
+    objeto: 'Combustível para a frota municipal',
+    orgao: 'Prefeitura de Santa Cruz do Sul',
+    municipio: 'Santa Cruz do Sul',
+    uf: 'RS',
+    valorEstimado: 1_050_000,
+    encerramentoEm: daqui(19),
+  }),
+];
+
 const porId = new Map(licitacoes.map((l) => [l.id, l]));
 function r(
   garimpoId: string,
   licitacaoId: string,
   status: Resultado['status'],
-  termos: string[],
+  _termos: string[],
   minutos: number,
 ): Resultado {
+  const licitacao = porId.get(licitacaoId)!;
+  const garimpo = garimpos.find((g) => g.id === garimpoId)!;
+  const textos = [licitacao.objeto, ...licitacao.itens.map((i) => i.descricao)];
+  // Os termos saem da mesma regra da prévia, para as duas telas concordarem.
+  const termos = garimpo.palavrasChave.filter((t) => textos.some((x) => combina(x, t)));
   return {
     garimpoId,
-    licitacao: porId.get(licitacaoId)!,
+    licitacao,
     status,
     termos,
     encontradaEm: haMinutos(minutos),

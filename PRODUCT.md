@@ -48,7 +48,7 @@ Sucesso é o analista encontrar as oportunidades certas antes do encerramento da
 - Voz **direta e próxima**, como um colega experiente: "Achamos 3 licitações novas para Notebooks". Pode brincar com a metáfora do garimpo, mas sem exagero e nunca à custa da clareza.
 - Idioma: português do Brasil.
 - O protótipo da residência (luciegrillo/res-tic, MUI) é referência de fluxos, **não** de visual. O usuário pediu algo moderno e sem cara de template genérico de IA.
-- **Linguagem visual: o padrão da categoria** (barra lateral, tabela, fundo claro), escolhido de propósito em vez de um mundo próprio. A régua de acabamento é o **Notion**: calmo, legível e fácil para iniciantes.
+- **Linguagem visual: "garimpo sóbrio"** (dezembro de 2026, substituiu o padrão da categoria, que o usuário achou sem sal e pouco intuitivo). Areia, verde-petróleo e ouro, com cara de ferramenta de trabalho: o ouro marca só o que combinou. Régua de acabamento continua o Notion: calmo, legível e fácil para iniciantes.
 
 ## Evidence on Hand
 

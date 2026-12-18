@@ -1,10 +1,10 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { createBrowserRouter, Link, Navigate, RouterProvider } from 'react-router';
-import { QueryClient, QueryClientProvider, useQuery } from '@tanstack/react-query';
+import { createBrowserRouter, Link, RouterProvider } from 'react-router';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import '@fontsource-variable/inter/wght.css';
+import '@fontsource-variable/schibsted-grotesk/wght.css';
 import './styles/app.css';
-import * as api from './data/api';
 import { Shell } from './components/Shell';
 import { Empty, ToastProvider } from './components/ui';
 import { RequerSessao, SessaoProvider } from './lib/sessao';
@@ -13,6 +13,7 @@ import { Equipe } from './pages/Equipe';
 import { GarimpoEditor } from './pages/GarimpoEditor';
 import { GarimpoResultados } from './pages/GarimpoResultados';
 import { Garimpos } from './pages/Garimpos';
+import { Hoje } from './pages/Hoje';
 import { LicitacaoDetalhe } from './pages/LicitacaoDetalhe';
 import { Notificacoes } from './pages/Notificacoes';
 import { Perfil } from './pages/Perfil';
@@ -20,15 +21,6 @@ import { Perfil } from './pages/Perfil';
 const queryClient = new QueryClient({
   defaultOptions: { queries: { staleTime: 30_000, retry: 1 } },
 });
-
-/** A página inicial é o primeiro garimpo ativo com novidades (ou a lista). */
-function Inicio() {
-  const garimpos = useQuery({ queryKey: ['garimpos'], queryFn: api.listarGarimpos });
-  if (!garimpos.data) return null;
-  const alvo =
-    garimpos.data.find((g) => g.ativo && g.novas > 0) ?? garimpos.data.find((g) => g.ativo);
-  return <Navigate to={alvo ? `/garimpos/${alvo.id}` : '/garimpos'} replace />;
-}
 
 function NaoEncontrada() {
   return (
@@ -50,7 +42,7 @@ const router = createBrowserRouter([
       </RequerSessao>
     ),
     children: [
-      { index: true, element: <Inicio /> },
+      { index: true, element: <Hoje /> },
       { path: 'garimpos', element: <Garimpos /> },
       { path: 'garimpos/novo', element: <GarimpoEditor /> },
       { path: 'garimpos/:id', element: <GarimpoResultados /> },

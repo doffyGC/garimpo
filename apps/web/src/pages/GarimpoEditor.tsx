@@ -1,11 +1,11 @@
-import { useRef, useState, type FormEvent } from 'react';
+import { useDeferredValue, useRef, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { keepPreviousData, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ChevronRight } from 'lucide-react';
 import * as api from '../data/api';
 import type { Garimpo, Ordenacao } from '../data/types';
-import { MODALIDADES, UFS } from '../lib/format';
-import { ErrorBox, LoadingRows, TagInput, useToast } from '../components/ui';
+import { MODALIDADES, UFS, formatarValor } from '../lib/format';
+import { Contagem, ErrorBox, LoadingRows, Porque, TagInput, useToast } from '../components/ui';
 
 const VAZIO: Garimpo = {
   id: '',
@@ -46,8 +46,8 @@ export function GarimpoEditor() {
     enabled: !!id,
   });
 
-  if (id && existente.isPending) return <div className="page narrow"><LoadingRows rows={4} /></div>;
-  if (id && existente.isError) return <div className="page narrow"><ErrorBox error={existente.error} /></div>;
+  if (id && existente.isPending) return <div className="page"><LoadingRows rows={4} /></div>;
+  if (id && existente.isError) return <div className="page"><ErrorBox error={existente.error} /></div>;
   return <Formulario key={id ?? 'novo'} id={id} inicial={existente.data ?? VAZIO} />;
 }
 
@@ -98,7 +98,7 @@ function Formulario({ id, inicial }: { id: string | undefined; inicial: Garimpo 
   }
 
   return (
-    <div className="page narrow">
+    <div className="page">
       <nav className="crumbs" aria-label="Você está em">
         <Link to="/garimpos">Garimpos</Link>
         <ChevronRight size={14} aria-hidden="true" />
@@ -107,8 +107,12 @@ function Formulario({ id, inicial }: { id: string | undefined; inicial: Garimpo 
       <div className="page-head">
         <h1>{novo ? 'Novo garimpo' : 'Editar garimpo'}</h1>
       </div>
-      <p className="lede">Um garimpo por produto ou serviço funciona melhor: fica mais fácil entender por que cada licitação apareceu.</p>
+      <p className="lede">
+        Um garimpo é uma pesquisa salva: o Garimpo roda ela sozinho no PNCP e avisa quando aparece
+        licitação que combina. Um por produto ou serviço funciona melhor.
+      </p>
 
+      <div className="editor-grid">
       <form onSubmit={salvar} noValidate>
         <section className="form-section">
           <header>
@@ -240,6 +244,8 @@ function Formulario({ id, inicial }: { id: string | undefined; inicial: Garimpo 
           </button>
         </div>
       </form>
+      <Previa form={form} />
+      </div>
 
       <dialog className="dialog" ref={confirmar} aria-labelledby="excluir-h">
         <h2 id="excluir-h">Excluir “{form.nome}”?</h2>
@@ -252,5 +258,75 @@ function Formulario({ id, inicial }: { id: string | undefined; inicial: Garimpo 
         </div>
       </dialog>
     </div>
+  );
+}
+
+/** Mostra, enquanto a pessoa edita, o que este garimpo encontraria agora. */
+function Previa({ form }: { form: Garimpo }) {
+  const adiado = useDeferredValue(form);
+  const filtros = {
+    palavrasChave: adiado.palavrasChave,
+    palavrasExcluidas: adiado.palavrasExcluidas,
+    ufs: adiado.ufs,
+    modalidades: adiado.modalidades,
+    valorMin: adiado.valorMin,
+    valorMax: adiado.valorMax,
+    minItens: adiado.minItens,
+  };
+  const previa = useQuery({
+    queryKey: ['previa', filtros],
+    queryFn: () => api.previaGarimpo(adiado),
+    placeholderData: keepPreviousData,
+  });
+
+  const encontradas = previa.data?.encontradas ?? [];
+  const MOSTRAR = 4;
+
+  return (
+    <aside className="preview" aria-labelledby="previa-h" aria-live="polite">
+      <h2 id="previa-h">O que ele acharia agora</h2>
+      {form.palavrasChave.length === 0 ? (
+        <p className="preview-empty">
+          Adicione uma palavra-chave e a prévia mostra, na hora, quais licitações abertas
+          combinariam.
+        </p>
+      ) : !previa.data ? (
+        <LoadingRows rows={2} />
+      ) : (
+        <>
+          <p className={previa.isPlaceholderData ? 'preview-count stale' : 'preview-count'}>
+            <b className="num">{encontradas.length}</b>{' '}
+            {encontradas.length === 1 ? 'licitação aberta combina' : 'licitações abertas combinam'}
+          </p>
+          {encontradas.length === 0 ? (
+            <p className="preview-empty">
+              Nada com esses filtros. Tente tirar um estado, uma modalidade ou o valor mínimo.
+            </p>
+          ) : (
+            <ul className="preview-list">
+              {encontradas.slice(0, MOSTRAR).map((e) => (
+                <li key={e.licitacao.id}>
+                  <Contagem iso={e.licitacao.encerramentoEm} />
+                  <div>
+                    <strong>{e.licitacao.objeto}</strong>
+                    <span className="cell-sub">
+                      {e.licitacao.orgao} · {e.licitacao.uf} ·{' '}
+                      <span className="num">{formatarValor(e.licitacao.valorEstimado, true)}</span>
+                    </span>
+                    <Porque termos={e.termos} itens={e.licitacao.itens.length} combinam={e.itensCombinam} maxTermos={1} />
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+          {encontradas.length > MOSTRAR && (
+            <p className="cell-sub">e mais {encontradas.length - MOSTRAR}.</p>
+          )}
+          <p className="preview-note">
+            Prévia sobre as {previa.data.base} licitações abertas dos dados de demonstração.
+          </p>
+        </>
+      )}
+    </aside>
   );
 }

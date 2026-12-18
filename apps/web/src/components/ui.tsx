@@ -8,24 +8,25 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from 'react';
-import { AlertTriangle, X } from 'lucide-react';
+import { AlertTriangle, RotateCcw, Star, X } from 'lucide-react';
 import type { MatchStatus, Resultado, StatusPncp } from '../data/types';
-import { ROTULO_STATUS, formatarDataHora } from '../lib/format';
+import { ROTULO_STATUS, diasAte, formatarDataHora } from '../lib/format';
+import { trechos } from '../data/aderencia';
 
 /** Marca do Garimpo: uma bateia (prato de garimpar) com uma pepita. */
 export function Logo({ className = 'logo' }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 32 32" aria-hidden="true">
-      <rect width="32" height="32" rx="7" fill="#1f2328" />
+      <rect width="32" height="32" rx="7" fill="#0b2422" />
       <path
         d="M7 14.5h18c-.6 5-4.4 8.5-9 8.5s-8.4-3.5-9-8.5Z"
         fill="none"
-        stroke="#fff"
+        stroke="#efe9dc"
         strokeWidth="2"
         strokeLinejoin="round"
       />
-      <circle cx="19" cy="18" r="2.2" fill="#f2b632" />
-      <circle cx="13.5" cy="18.6" r="1" fill="#fff" opacity=".55" />
+      <circle cx="19" cy="18" r="2.2" fill="#e3a72a" />
+      <circle cx="13.5" cy="18.6" r="1" fill="#efe9dc" opacity=".55" />
     </svg>
   );
 }
@@ -260,24 +261,10 @@ export function useToast() {
 
 // ---------------------------------------------------------------- aderência
 
-function normalizar(t: string) {
-  return t.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
-}
-
 /** Destaca os termos do garimpo dentro de um texto (sem diferenciar acentos). */
 export function Destacar({ texto, termos }: { texto: string; termos: string[] }) {
-  const base = normalizar(texto);
-  const marcas: [number, number][] = [];
-  for (const termo of termos) {
-    const alvo = normalizar(termo);
-    let i = base.indexOf(alvo);
-    while (alvo && i >= 0) {
-      marcas.push([i, i + alvo.length]);
-      i = base.indexOf(alvo, i + alvo.length);
-    }
-  }
+  const marcas = trechos(texto, termos);
   if (!marcas.length) return <>{texto}</>;
-  marcas.sort((a, b) => a[0] - b[0]);
   const partes: ReactNode[] = [];
   let pos = 0;
   for (const [ini, fim] of marcas) {
@@ -289,27 +276,129 @@ export function Destacar({ texto, termos }: { texto: string; termos: string[] })
   return <>{partes}</>;
 }
 
-/** "Combinou com notebook, monitor · 2 de 3 itens": por que a licitação apareceu. */
-export function Porque({ r }: { r: Resultado }) {
-  const itens = r.licitacao.itens;
-  const combinam = itens.filter((i) => i.combina).length;
+/**
+ * Medidor de pepitas: um grão por item da licitação, dourado quando o item
+ * combina com o garimpo. É a aderência por produto, de relance.
+ */
+export function Pepitas({ total, combinam }: { total: number; combinam: number }) {
+  if (total === 0) return null;
+  const MAX = 10;
+  const mostrar = Math.min(total, MAX);
+  const ouro = total > MAX ? Math.round((combinam / total) * MAX) : combinam;
+  return (
+    <span
+      className="pepitas"
+      role="img"
+      aria-label={`${combinam} de ${total} ${total === 1 ? 'item combina' : 'itens combinam'}`}
+    >
+      {Array.from({ length: mostrar }, (_, i) => (
+        <span key={i} className={i < ouro ? 'grao ouro' : 'grao'} />
+      ))}
+    </span>
+  );
+}
+
+/** "notebook, monitor · 2 de 3 itens", com as pepitas: por que a licitação apareceu. */
+export function Porque({
+  termos,
+  itens,
+  combinam,
+  maxTermos = Infinity,
+}: {
+  termos: string[];
+  itens: number;
+  combinam: number;
+  maxTermos?: number;
+}) {
+  const visiveis = termos.slice(0, maxTermos);
+  const resto = termos.length - visiveis.length;
   return (
     <div className="why">
-      Combinou com{' '}
-      {r.termos.map((t, i) => (
-        <span key={t}>
-          {i > 0 && ', '}
-          <mark>{t}</mark>
-        </span>
-      ))}
-      {itens.length > 0 && (
-        <>
-          {' '}
-          <span className="nowrap">
-            · {combinam} de {itens.length} {itens.length === 1 ? 'item' : 'itens'}
+      <Pepitas total={itens} combinam={combinam} />
+      <span className="why-terms">
+        {visiveis.map((t, i) => (
+          <span key={t}>
+            {i > 0 && ', '}
+            <mark>{t}</mark>
           </span>
-        </>
+        ))}
+        {resto > 0 && <> +{resto}</>}
+      </span>
+      {itens > 0 && (
+        <span className="why-n">
+          · <b className="why-count">{combinam} de {itens}</b> {itens === 1 ? 'item' : 'itens'}
+        </span>
       )}
     </div>
+  );
+}
+
+/** Atalho para o caso comum: um Resultado já traz termos e itens. */
+export function PorqueResultado({ r }: { r: Resultado }) {
+  const itens = r.licitacao.itens;
+  return (
+    <Porque termos={r.termos} itens={itens.length} combinam={itens.filter((i) => i.combina).length} />
+  );
+}
+
+/** Contagem regressiva do prazo: o número grande é o que o olho procura. */
+export function Contagem({ iso, grande = false }: { iso: string | null; grande?: boolean }) {
+  const cls = grande ? 'countdown lg' : 'countdown';
+  if (!iso) return <span className={`${cls} normal`}><small>Sem prazo</small></span>;
+  if (new Date(iso).getTime() < Date.now()) {
+    return <span className={`${cls} encerrada`}><small>Encerrada</small></span>;
+  }
+  const d = diasAte(iso);
+  const urg = d <= 3 ? 'critica' : d <= 7 ? 'proxima' : 'normal';
+  if (d === 0) return <span className={`${cls} ${urg}`}><b>Hoje</b></span>;
+  return (
+    <span className={`${cls} ${urg}`}>
+      <b>{d}</b> <small>{d === 1 ? 'dia' : 'dias'}</small>
+    </span>
+  );
+}
+
+/** Os dois botões de triagem, com nome, para quem não conhece os atalhos. */
+export function BotoesTriagem({
+  status,
+  onMarcar,
+}: {
+  status: MatchStatus;
+  onMarcar: (s: MatchStatus) => void;
+}) {
+  const interessa = status === 'interessante';
+  const descartada = status === 'descartada';
+  return (
+    <div className="triage">
+      <button
+        type="button"
+        className="tbtn interessa"
+        aria-pressed={interessa}
+        title={interessa ? 'Tirar de interessantes' : 'Marcar como interessante (atalho i)'}
+        onClick={() => onMarcar('interessante')}
+      >
+        <Star size={14} aria-hidden="true" fill={interessa ? 'currentColor' : 'none'} />
+        <span className="tlabel">{interessa ? 'Interessante' : 'Interessa'}</span>
+      </button>
+      <button
+        type="button"
+        className="tbtn descarta"
+        aria-pressed={descartada}
+        title={descartada ? 'Voltar para a lista' : 'Descartar (atalho d)'}
+        onClick={() => onMarcar('descartada')}
+      >
+        {descartada ? <RotateCcw size={14} aria-hidden="true" /> : <X size={14} aria-hidden="true" />}
+        <span className="tlabel">{descartada ? 'Restaurar' : 'Descartar'}</span>
+      </button>
+    </div>
+  );
+}
+
+/** Ponto de "nova" com lugar reservado, para os títulos ficarem alinhados. */
+export function PontoNova({ nova }: { nova: boolean }) {
+  return nova ? (
+    <span className="dot nova" role="img" aria-label="Nova" />
+  ) : (
+    <span className="dot vazio" aria-hidden="true" />
   );
 }

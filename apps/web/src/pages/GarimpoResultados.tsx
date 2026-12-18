@@ -1,17 +1,21 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Pencil, Search, Star, X } from 'lucide-react';
+import { useQuery } from '@tanstack/react-query';
+import { Pencil, Search } from 'lucide-react';
 import * as api from '../data/api';
 import type { MatchStatus, Resultado } from '../data/types';
+import { formatarData, formatarValor, frequenciaTexto, tempoRelativo } from '../lib/format';
+import { useMarcar } from '../lib/triagem';
 import {
-  formatarData,
-  formatarValor,
-  frequenciaTexto,
-  prazo,
-  tempoRelativo,
-} from '../lib/format';
-import { Empty, ErrorBox, LoadingRows, PncpBanner, Porque, StatusLabel, useToast } from '../components/ui';
+  BotoesTriagem,
+  Contagem,
+  Empty,
+  ErrorBox,
+  LoadingRows,
+  PncpBanner,
+  PontoNova,
+  PorqueResultado,
+} from '../components/ui';
 
 type Aba = 'novas' | 'interessantes' | 'todas' | 'descartadas';
 type Ordem = 'prazo' | 'valor' | 'recentes';
@@ -40,8 +44,7 @@ function ordenar(lista: Resultado[], ordem: Ordem) {
 export function GarimpoResultados() {
   const { id = '' } = useParams();
   const navigate = useNavigate();
-  const qc = useQueryClient();
-  const toast = useToast();
+  const marcarResultado = useMarcar();
 
   const garimpo = useQuery({ queryKey: ['garimpo', id], queryFn: () => api.obterGarimpo(id) });
   const resultados = useQuery({ queryKey: ['resultados', id], queryFn: () => api.listarResultados(id) });
@@ -88,21 +91,9 @@ export function GarimpoResultados() {
   const cursorSeguro = Math.min(cursor, Math.max(visiveis.length - 1, 0));
 
   function marcar(r: Resultado, status: MatchStatus) {
-    const anterior = r.status;
     const novo = r.status === status ? 'vista' : status;
-    const sai = !ABAS.find((a) => a.id === aba)!.filtro(novo);
-
-    const aplicar = (s: MatchStatus) => {
-      qc.setQueryData<Resultado[]>(['resultados', id], (lista) =>
-        lista?.map((x) => (x.licitacao.id === r.licitacao.id ? { ...x, status: s } : x)),
-      );
-      void api.marcarResultado(id, r.licitacao.id, s).then(() => {
-        void qc.invalidateQueries({ queryKey: ['garimpos'] });
-        void qc.invalidateQueries({ queryKey: ['garimpo', id] });
-      });
-    };
-
-    if (sai) {
+    if (!ABAS.find((a) => a.id === aba)!.filtro(novo)) {
+      // A linha sai da aba com uma animação curta antes de sumir.
       setSaindo((s) => new Set(s).add(r.licitacao.id));
       window.setTimeout(() => {
         setSaindo((s) => {
@@ -112,16 +103,7 @@ export function GarimpoResultados() {
         });
       }, 200);
     }
-    aplicar(novo);
-    toast({
-      texto:
-        novo === 'interessante'
-          ? 'Marcada como interessante.'
-          : novo === 'descartada'
-            ? 'Licitação descartada.'
-            : 'Marcação removida.',
-      desfazer: () => aplicar(anterior),
-    });
+    marcarResultado(r, status);
   }
 
   // Atalhos de triagem: j/k navegam, i marca interessante, d descarta, Enter abre.
@@ -233,7 +215,7 @@ export function GarimpoResultados() {
         </select>
         <span className="spacer" />
         <span className="hint">
-          <kbd>j</kbd> <kbd>k</kbd> navegar · <kbd>i</kbd> interessante · <kbd>d</kbd> descartar · <kbd>Enter</kbd> abrir
+          Atalhos: <kbd>j</kbd> <kbd>k</kbd> andar · <kbd>i</kbd> interessa · <kbd>d</kbd> descartar · <kbd>Enter</kbd> abrir
         </span>
       </div>
 
@@ -265,7 +247,6 @@ export function GarimpoResultados() {
               <col className="w-modalidade col-modalidade" />
               <col className="w-prazo" />
               <col className="w-valor" />
-              <col className="w-status" />
               <col className="w-acoes" />
             </colgroup>
             <thead>
@@ -273,16 +254,14 @@ export function GarimpoResultados() {
                 <th>Licitação</th>
                 <th className="col-uf">UF</th>
                 <th className="col-modalidade">Modalidade</th>
-                <th>Prazo das propostas</th>
+                <th>Prazo</th>
                 <th className="right">Valor estimado</th>
-                <th>Situação</th>
-                <th><span className="sr-only">Ações</span></th>
+                <th><span className="sr-only">Triagem</span></th>
               </tr>
             </thead>
             <tbody ref={tabela}>
               {visiveis.map((r, i) => {
                 const l = r.licitacao;
-                const p = prazo(l.encerramentoEm);
                 const classes = [
                   `is-${r.status}`,
                   i === cursorSeguro ? 'cursor' : '',
@@ -292,43 +271,25 @@ export function GarimpoResultados() {
                   <tr key={l.id} className={classes} onMouseEnter={() => teclado && setCursor(i)}>
                     <td className="col-objeto">
                       <Link className="obj" to={`/licitacoes/${encodeURIComponent(l.id)}?garimpo=${id}`}>
+                        <PontoNova nova={r.status === 'nova'} />
                         {l.objeto}
                       </Link>
                       <span className="cell-sub">{l.orgao}</span>
                       <span className="cell-sub only-mobile">{l.uf} · {l.modalidade}</span>
-                      <Porque r={r} />
+                      <PorqueResultado r={r} />
                     </td>
                     <td className="col-uf">{l.uf}</td>
                     <td className="col-modalidade">{l.modalidade}</td>
                     <td>
-                      <span className={`deadline ${p.urgencia}`}>{p.texto}</span>
+                      <Contagem iso={l.encerramentoEm} />
                       <span className="cell-sub num">{formatarData(l.encerramentoEm)}</span>
                     </td>
-                    <td className="right num">{formatarValor(l.valorEstimado, true)}</td>
-                    <td><StatusLabel status={r.status} /></td>
+                    <td className="right num valor">{formatarValor(l.valorEstimado, true)}</td>
                     <td className="col-acoes">
-                      <div className="row-actions">
-                        <button
-                          type="button"
-                          className="icon-btn"
-                          aria-pressed={r.status === 'interessante'}
-                          aria-label={r.status === 'interessante' ? 'Remover de interessantes' : 'Marcar como interessante'}
-                          title="Interessante (i)"
-                          onClick={() => marcar(r, 'interessante')}
-                        >
-                          <Star size={16} fill={r.status === 'interessante' ? 'currentColor' : 'none'} />
-                        </button>
-                        <button
-                          type="button"
-                          className="icon-btn discard"
-                          aria-pressed={r.status === 'descartada'}
-                          aria-label={r.status === 'descartada' ? 'Restaurar' : 'Descartar'}
-                          title="Descartar (d)"
-                          onClick={() => marcar(r, 'descartada')}
-                        >
-                          <X size={16} />
-                        </button>
-                      </div>
+                      <BotoesTriagem
+                        status={r.status}
+                        onMarcar={(st) => marcar(r, st)}
+                      />
                     </td>
                   </tr>
                 );

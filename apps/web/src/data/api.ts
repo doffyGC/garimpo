@@ -2,13 +2,16 @@
 // (mock.ts); quando a API existir, só este arquivo muda: as telas conversam
 // apenas com estas funções.
 import * as db from './mock';
+import { combina, normalizar } from './aderencia';
 import type {
   Garimpo,
   GarimpoResumo,
   MatchStatus,
   Membro,
   Papel,
+  Previa,
   Resultado,
+  ResultadoComGarimpo,
   Usuario,
 } from './types';
 
@@ -119,6 +122,49 @@ export function listarResultados(garimpoId: string): Promise<Resultado[]> {
   return espera(db.resultados.filter((r) => r.garimpoId === garimpoId));
 }
 
+/** Todos os resultados de garimpos ativos, com o nome do garimpo (tela Hoje). */
+export function listarTodosResultados(): Promise<ResultadoComGarimpo[]> {
+  const ativos = new Map(db.garimpos.filter((g) => g.ativo).map((g) => [g.id, g.nome]));
+  return espera(
+    db.resultados
+      .filter((r) => ativos.has(r.garimpoId))
+      .map((r) => ({ ...r, garimpoNome: ativos.get(r.garimpoId)! })),
+  );
+}
+
+/**
+ * O que o garimpo encontraria agora entre as licitações abertas. Hoje roda
+ * sobre os dados de demonstração; na API real, vira uma busca no banco.
+ */
+export function previaGarimpo(g: Garimpo): Promise<Previa> {
+  const termos = g.palavrasChave.filter((t) => normalizar(t).trim());
+  const excluidas = g.palavrasExcluidas.filter((t) => normalizar(t).trim());
+  const abertas = [...db.licitacoes, ...db.outrasAbertas];
+  const encontradas: Previa['encontradas'] = [];
+
+  if (termos.length) {
+    for (const l of abertas) {
+      const textos = [l.objeto, ...l.itens.map((i) => i.descricao)];
+      if (excluidas.some((x) => textos.some((t) => combina(t, x)))) continue;
+      if (g.ufs.length && !g.ufs.includes(l.uf)) continue;
+      if (g.modalidades.length && !g.modalidades.includes(l.modalidadeId)) continue;
+      if (g.valorMin && (l.valorEstimado ?? 0) < g.valorMin) continue;
+      if (g.valorMax && (l.valorEstimado ?? Infinity) > g.valorMax) continue;
+      if (g.minItens && l.itens.length < g.minItens) continue;
+      const achados = termos.filter((t) => textos.some((x) => combina(x, t)));
+      if (!achados.length) continue;
+      const itensCombinam = l.itens.filter((it) => termos.some((t) => combina(it.descricao, t))).length;
+      encontradas.push({ licitacao: l, termos: achados, itensCombinam });
+    }
+  }
+  encontradas.sort(
+    (a, b) =>
+      new Date(a.licitacao.encerramentoEm ?? 0).getTime() -
+      new Date(b.licitacao.encerramentoEm ?? 0).getTime(),
+  );
+  return espera({ base: abertas.length, encontradas }, 180);
+}
+
 export function marcarResultado(
   garimpoId: string,
   licitacaoId: string,
@@ -134,7 +180,7 @@ export function marcarResultado(
 export function obterLicitacao(
   id: string,
 ): Promise<{ licitacao: Resultado['licitacao']; resultados: Resultado[] }> {
-  const licitacao = db.licitacoes.find((l) => l.id === id);
+  const licitacao = [...db.licitacoes, ...db.outrasAbertas].find((l) => l.id === id);
   if (!licitacao) return falha('Licitação não encontrada.');
   return espera({
     licitacao,
