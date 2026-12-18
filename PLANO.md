@@ -43,11 +43,12 @@ virou e a ordem de construção.
 
 ## Fase 3: front
 
-- [ ] Redesenho da interface: moderna, mas com identidade própria, sem cara de template genérico. Usar o protótipo da residência como referência de fluxos.
-- [ ] Autenticação e rotas protegidas
-- [ ] Telas: lista de garimpos, editor de garimpo, resultados, detalhe da licitação, notificações, equipe, perfil
-- [ ] Banner de "PNCP instável" e estados de vazio e de erro
-- [ ] Responsivo e acessível
+- [x] Redesenho da interface: padrão da categoria, com o Notion como régua de acabamento (ver PRODUCT.md e DESIGN.md)
+- [x] Telas com dados sintéticos (`apps/web/src/data/mock.ts`): resultados com triagem pelo teclado, detalhe com itens e arquivos, garimpos, editor de garimpo, notificações, equipe, perfil, login e cadastro
+- [x] Banner de "PNCP instável", estados de vazio, carregamento e erro, layout responsivo
+- [ ] Trocar a camada simulada (`apps/web/src/data/api.ts`) pelas chamadas reais da API
+- [ ] Autenticação real (hoje a sessão é simulada no localStorage)
+- [ ] Testes de componentes e e2e do front
 
 ## Fase 4: lançamento
 

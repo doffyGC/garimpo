@@ -7,3 +7,6 @@ coverage/
 !.env.example
 *.log
 .DS_Store
+
+# Capturas de revisão de design (geradas localmente)
+apps/web/.impeccable/review/

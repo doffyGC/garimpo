@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-18T12:00:00-03:00",
+  "title": "Design System: Garimpo",
+  "extensions": {
+    "colorMeta": {
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#1f2328", "tonalRamp": ["#1f2328", "#33383e", "#4a5056", "#5c6166", "#6f757b", "#8a9096", "#b9bcc0", "#e7e7e4"] },
+      "paper": { "role": "neutral", "displayName": "Paper", "canonical": "#ffffff", "tonalRamp": ["#d3d3cf", "#e7e7e4", "#e9e9e6", "#f0f0ee", "#f7f7f6", "#fafaf9", "#fdfdfc", "#ffffff"] },
+      "sidebar-paper": { "role": "neutral", "displayName": "Sidebar Paper", "canonical": "#f7f7f6", "tonalRamp": ["#b9b9b4", "#cfcfca", "#d3d3cf", "#e7e7e4", "#e9e9e6", "#f0f0ee", "#f7f7f6", "#fafaf9"] },
+      "hairline": { "role": "neutral", "displayName": "Hairline", "canonical": "#e7e7e4", "tonalRamp": ["#8f8f8a", "#a8a8a3", "#b9b9b4", "#cfcfca", "#d3d3cf", "#e7e7e4", "#f0f0ee", "#f7f7f6"] },
+      "action-blue": { "role": "primary", "displayName": "Action Blue", "canonical": "#2563eb", "tonalRamp": ["#172f6b", "#1d4ed8", "#1d4fd7", "#2563eb", "#5b8af0", "#b7cbf7", "#cfdcfb", "#eef3fe"] },
+      "action-blue-text": { "role": "primary", "displayName": "Action Blue Text", "canonical": "#1d4ed8" },
+      "keyboard-cursor": { "role": "primary", "displayName": "Keyboard Cursor Wash", "canonical": "#f1f5fd" },
+      "match-highlight": { "role": "neutral", "displayName": "Match Highlight", "canonical": "#fff2b8", "tonalRamp": ["#5c4a06", "#8a6f0a", "#b8940f", "#e0b92a", "#f2cf55", "#f8e08a", "#fff2b8", "#fffaea"] },
+      "interest-green": { "role": "secondary", "displayName": "Interest Green", "canonical": "#1f7a4d", "tonalRamp": ["#0f3d27", "#175c3a", "#1f7a4d", "#3a9468", "#6cb18e", "#b8dcc8", "#d6ecdf", "#ebf6f0"] },
+      "caution-amber": { "role": "secondary", "displayName": "Caution Amber", "canonical": "#9a4a06", "tonalRamp": ["#4d2503", "#733705", "#9a4a06", "#d98a1e", "#e8ad5c", "#f0d2a4", "#f7e5c8", "#fdf4e6"] },
+      "alarm-red": { "role": "secondary", "displayName": "Alarm Red", "canonical": "#c0262d", "tonalRamp": ["#5e1216", "#a51f25", "#c0262d", "#d4545a", "#e48d91", "#f1c4c6", "#f8dcdd", "#fdeeee"] },
+      "toast-graphite": { "role": "neutral", "displayName": "Toast Graphite", "canonical": "#24272b" },
+      "nugget-gold": { "role": "neutral", "displayName": "Nugget Gold (logo only)", "canonical": "#f2b632" }
+    },
+    "typographyMeta": {
+      "headline": { "displayName": "Headline", "purpose": "Page titles (garimpo name). 24px under 860px." },
+      "title-lg": { "displayName": "Title Large", "purpose": "Auth card titles and the big deadline in the detail aside." },
+      "title": { "displayName": "Title", "purpose": "Section, empty-state and dialog titles." },
+      "body": { "displayName": "Body", "purpose": "Default text, nav links, inputs, results object line (weight varies by row state)." },
+      "body-sm": { "displayName": "Body Small", "purpose": "Buttons, tabs, table cells, banner, menus, form labels." },
+      "label": { "displayName": "Label", "purpose": "Table headers, count badges, Porque line, sub-lines, hints. Sentence case, never uppercase." }
+    },
+    "shadows": [
+      { "name": "pop", "value": "0 1px 2px rgb(15 15 15 / 6%), 0 8px 24px rgb(15 15 15 / 10%)", "purpose": "Menus, dialogs, toast and the mobile drawer: anything that floats." },
+      { "name": "resting-lift", "value": "0 1px 2px rgb(15 15 15 / 4%)", "purpose": "Auth form card only." },
+      { "name": "focus-ring-input", "value": "0 0 0 3px rgb(37 99 235 / 18%)", "purpose": "Focused input, select and TagInput." },
+      { "name": "keyboard-cursor-ring", "value": "inset 0 0 0 1px #c6d5f6", "purpose": "Row under the keyboard cursor." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Row leaving, toast entrance, drawer slide." },
+      { "name": "control-state", "value": "120ms", "purpose": "Button and input background/border/ring changes." },
+      { "name": "row-leave", "value": "200ms opacity + 12px translate", "purpose": "A triaged row exits its tab." },
+      { "name": "drawer", "value": "240ms translate", "purpose": "Mobile sidebar slide-in." },
+      { "name": "toast-in", "value": "260ms, from opacity 0 and 8px below", "purpose": "Toast entrance." },
+      { "name": "reduced-motion", "value": "1ms", "purpose": "All animations and transitions collapse under prefers-reduced-motion." }
+    ],
+    "breakpoints": [
+      { "name": "compact", "value": "1100px", "purpose": "Detail grid stacks; results table hides UF and Modalidade into a sub-line." },
+      { "name": "mobile", "value": "860px", "purpose": "Sidebar becomes a drawer with a 52px top bar; results table becomes a list." }
+    ],
+    "layout": {
+      "sidebarWidth": "248px",
+      "pageMaxWidth": "1180px",
+      "narrowPageMaxWidth": "760px",
+      "pagePadding": "32px 40px 64px",
+      "pagePaddingMobile": "20px 16px 56px",
+      "detailAsideWidth": "300px"
+    },
+    "keyboard": [
+      { "keys": "j / ArrowDown", "action": "Next result row" },
+      { "keys": "k / ArrowUp", "action": "Previous result row" },
+      { "keys": "i", "action": "Toggle interessante on the cursor row" },
+      { "keys": "d", "action": "Toggle descartada on the cursor row" },
+      { "keys": "Enter", "action": "Open the licitação detail" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The single main action of a view.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Criar garimpo</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 5px 12px; border-radius: 6px; border: 1px solid #d3d3cf; background: #fff; color: #1f2328; font: 550 13px/1.5 'Inter Variable', system-ui, sans-serif; cursor: pointer; transition: background-color 120ms, border-color 120ms; } .ds-btn-primary { background: #2563eb; border-color: #2563eb; color: #fff; } .ds-btn-primary:hover { background: #1d4fd7; } .ds-btn:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }"
+    },
+    {
+      "name": "Default Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Secondary actions such as Editar garimpo.",
+      "html": "<button class=\"ds-btn-default\">Editar garimpo</button>",
+      "css": ".ds-btn-default { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 5px 12px; border-radius: 6px; border: 1px solid #d3d3cf; background: #fff; color: #1f2328; font: 550 13px/1.5 'Inter Variable', system-ui, sans-serif; cursor: pointer; transition: background-color 120ms; } .ds-btn-default:hover { background: #f0f0ee; } .ds-btn-default:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Inputs and selects; blue border plus soft ring on focus.",
+      "html": "<input class=\"ds-input\" placeholder=\"Buscar no objeto ou no órgão\" />",
+      "css": ".ds-input { width: 280px; min-height: 34px; padding: 6px 10px; border: 1px solid #d3d3cf; border-radius: 6px; background: #fff; color: #1f2328; font: 400 14px/1.5 'Inter Variable', system-ui, sans-serif; transition: border-color 120ms, box-shadow 120ms; } .ds-input::placeholder { color: #8a9096; } .ds-input:hover { border-color: #b9b9b4; } .ds-input:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgb(37 99 235 / 18%); }"
+    },
+    {
+      "name": "Sidebar Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Sidebar links with count badges; active item gets the active wash.",
+      "html": "<nav class=\"ds-side\"><a class=\"ds-nav ds-nav-active\" href=\"#\"><span class=\"ds-nav-label\">Notebooks e desktops</span><span class=\"ds-count\">3</span></a><a class=\"ds-nav\" href=\"#\"><span class=\"ds-nav-label\">Material de limpeza</span><span class=\"ds-count\">1</span></a><a class=\"ds-nav ds-nav-paused\" href=\"#\"><span class=\"ds-nav-label\">Manutenção de ar-condicionado</span></a></nav>",
+      "css": ".ds-side { width: 248px; padding: 12px 8px; background: #f7f7f6; border-right: 1px solid #e7e7e4; font-family: 'Inter Variable', system-ui, sans-serif; } .ds-nav { display: flex; align-items: center; gap: 9px; min-height: 32px; padding: 5px 10px; border-radius: 6px; color: #1f2328; text-decoration: none; font-size: 14px; } .ds-nav:hover { background: #f0f0ee; } .ds-nav:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; } .ds-nav-active { background: #e9e9e6; font-weight: 550; } .ds-nav-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ds-nav-paused .ds-nav-label { color: #6f757b; } .ds-count { font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; color: #1d4ed8; background: #eef3fe; border-radius: 10px; padding: 0 7px; line-height: 18px; }"
+    },
+    {
+      "name": "Status Tabs",
+      "kind": "nav",
+      "refersTo": "tabs",
+      "description": "Text tabs on a hairline with counts; only Novas is blue.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\"><button class=\"ds-tab\" aria-selected=\"true\">Novas <span class=\"ds-tc ds-tc-new\">3</span></button><button class=\"ds-tab\">Interessantes <span class=\"ds-tc\">1</span></button><button class=\"ds-tab\">Todas <span class=\"ds-tc\">5</span></button></div>",
+      "css": ".ds-tabs { display: flex; gap: 2px; border-bottom: 1px solid #e7e7e4; font-family: 'Inter Variable', system-ui, sans-serif; } .ds-tab { display: flex; align-items: center; gap: 7px; padding: 8px 12px 9px; border: 0; background: none; font-size: 13px; font-weight: 500; color: #5c6166; border-bottom: 2px solid transparent; margin-bottom: -1px; cursor: pointer; } .ds-tab:hover { color: #1f2328; } .ds-tab:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; } .ds-tab[aria-selected='true'] { color: #1f2328; border-bottom-color: #1f2328; } .ds-tc { font-size: 12px; font-weight: 500; color: #5c6166; padding: 0 7px; line-height: 17px; font-variant-numeric: tabular-nums; } .ds-tc-new { font-weight: 600; color: #1d4ed8; background: #eef3fe; border-radius: 10px; }"
+    },
+    {
+      "name": "Result Row",
+      "kind": "custom",
+      "refersTo": "results-table",
+      "description": "Signature row: object, agency, Porque line with highlighted terms, urgency-colored deadline, status dot + word, triage icon buttons.",
+      "html": "<table class=\"ds-results\"><tbody><tr><td><a class=\"ds-obj\" href=\"#\">Compra de desktops para as unidades básicas de saúde</a><span class=\"ds-sub\">Secretaria Municipal de Saúde de Joinville</span><div class=\"ds-why\">Combinou com <mark>desktop</mark>, <mark>computador</mark> · 1 de 1 item</div></td><td><span class=\"ds-deadline ds-critica\">Em 2 dias</span><span class=\"ds-sub ds-num\">20/12/2026</span></td><td class=\"ds-num ds-right\">R$ 58.400</td><td><span class=\"ds-status\"><span class=\"ds-dot\"></span>Nova</span></td><td class=\"ds-right\"><button class=\"ds-icon\" aria-label=\"Marcar como interessante\" title=\"Interessante (i)\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><path d=\"M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z\"/></svg></button><button class=\"ds-icon\" aria-label=\"Descartar\" title=\"Descartar (d)\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M18 6 6 18M6 6l12 12\"/></svg></button></td></tr></tbody></table>",
+      "css": ".ds-results { width: 640px; border-collapse: collapse; font: 13px/1.5 'Inter Variable', system-ui, sans-serif; color: #1f2328; } .ds-results td { padding: 12px 10px; border-bottom: 1px solid #e7e7e4; vertical-align: top; } .ds-results tr:hover { background: #fafaf9; } .ds-obj { display: block; font-size: 14px; font-weight: 650; line-height: 1.4; color: #1f2328; text-decoration: none; max-width: 62ch; } .ds-obj:hover { text-decoration: underline; } .ds-sub { display: block; color: #5c6166; font-size: 12px; } .ds-why { margin-top: 3px; color: #5c6166; font-size: 12px; } .ds-why mark { background: #fff2b8; color: #1f2328; border-radius: 2px; padding: 0 2px; } .ds-deadline { font-weight: 550; white-space: nowrap; } .ds-critica { color: #c0262d; } .ds-num { font-variant-numeric: tabular-nums; } .ds-right { text-align: right; white-space: nowrap; } .ds-status { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; } .ds-dot { width: 8px; height: 8px; border-radius: 50%; background: #2563eb; } .ds-icon { display: inline-grid; place-items: center; width: 30px; height: 30px; border: 0; border-radius: 6px; background: transparent; color: #5c6166; cursor: pointer; } .ds-icon:hover { background: #e9e9e6; color: #1f2328; } .ds-icon:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; } .ds-icon[aria-pressed='true'] { color: #1f7a4d; background: #ebf6f0; }"
+    },
+    {
+      "name": "Toast with Undo",
+      "kind": "custom",
+      "refersTo": "toast",
+      "description": "Graphite toast after every triage mark, with Desfazer.",
+      "html": "<div class=\"ds-toast\" role=\"status\">Licitação descartada.<button class=\"ds-toast-btn\">Desfazer</button></div>",
+      "css": ".ds-toast { display: inline-flex; align-items: center; gap: 14px; padding: 9px 10px 9px 14px; border-radius: 8px; background: #24272b; color: #f4f4f3; font: 13px/1.5 'Inter Variable', system-ui, sans-serif; box-shadow: 0 1px 2px rgb(15 15 15 / 6%), 0 8px 24px rgb(15 15 15 / 10%); } .ds-toast-btn { border: 0; background: none; color: #9fbcff; font: 600 13px/1.5 inherit; padding: 2px 6px; border-radius: 4px; cursor: pointer; } .ds-toast-btn:hover { background: rgb(255 255 255 / 8%); } .ds-toast-btn:focus-visible { outline: 2px solid #9fbcff; outline-offset: 2px; }"
+    },
+    {
+      "name": "PNCP Status Banner",
+      "kind": "custom",
+      "refersTo": "banner-pncp",
+      "description": "Shown only when PNCP is slow or down; bold verdict first.",
+      "html": "<div class=\"ds-banner\" role=\"status\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z\"/><path d=\"M12 9v4M12 17h.01\"/></svg><div><strong>PNCP lento.</strong> Os resultados podem estar até 2 horas atrasados. Última sincronização 18/12 às 17:55.</div></div>",
+      "css": ".ds-banner { display: flex; gap: 10px; align-items: flex-start; padding: 10px 14px; border: 1px solid #f0d2a4; background: #fdf4e6; border-radius: 6px; color: #9a4a06; font: 13px/1.5 'Inter Variable', system-ui, sans-serif; max-width: 640px; } .ds-banner svg { flex: none; margin-top: 2px; } .ds-banner strong { font-weight: 600; }"
+    },
+    {
+      "name": "Tag Input",
+      "kind": "input",
+      "refersTo": "tag-input",
+      "description": "Keyword field: gray tags, Enter or comma commits; excluded terms struck through.",
+      "html": "<div class=\"ds-tags\" tabindex=\"-1\"><span class=\"ds-tag\">notebook<button aria-label=\"Remover notebook\">×</button></span><span class=\"ds-tag ds-tag-minus\">tablet<button aria-label=\"Remover tablet\">×</button></span><input aria-label=\"Palavras-chave\" /></div>",
+      "css": ".ds-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; width: 360px; min-height: 34px; padding: 3px 6px; border: 1px solid #d3d3cf; border-radius: 6px; background: #fff; font: 13px/1.5 'Inter Variable', system-ui, sans-serif; } .ds-tags:focus-within { border-color: #2563eb; box-shadow: 0 0 0 3px rgb(37 99 235 / 18%); } .ds-tags input { flex: 1; min-width: 120px; border: 0; outline: none; padding: 3px 4px; font: 14px inherit; background: transparent; } .ds-tag { display: inline-flex; align-items: center; gap: 2px; background: #f0f0ee; border-radius: 4px; padding: 1px 2px 1px 7px; } .ds-tag-minus { text-decoration: line-through; text-decoration-color: #a8acb0; } .ds-tag button { display: grid; place-items: center; width: 18px; height: 18px; border: 0; border-radius: 3px; background: none; color: #5c6166; cursor: pointer; } .ds-tag button:hover { background: #e9e9e6; color: #1f2328; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "A Mesa do Analista",
+    "overview": "Garimpo is the category's standard (sidebar, table, light ground) executed at Notion's level of finish: calm, legible, and forgiving to a first-time user, yet dense enough for someone who triages all day. Nothing performs. The interface is white paper, near-black ink, warm-neutral grays, and one blue that means \"act here\" or \"this is new\". Numbers live in sentences and table cells, never in metric cards.\n\nDensity comes from a single results table rather than stacked panels: each row carries the object, the agency, and a one-line explanation of why it matched, so the analyst decides without opening the record. Depth is almost absent. Hairline 1px borders and gray washes do the structuring; shadows exist only on things that float above the page (menus, dialogs, toasts, the mobile drawer).\n\nThe system rejects metric cards as structure, loud status pills, and a spreadsheet-like grid. Status is a colored dot plus a word.",
+    "keyCharacteristics": [
+      "One accent (action blue) for action, selection, focus and \"nova\"; everything else is neutral or semantic.",
+      "Inter Variable everywhere, with tabular numerals for dates, values and counts.",
+      "Hairline borders and gray washes instead of cards and shadows.",
+      "Status as dot + text; deadline urgency as text color, not as badges.",
+      "Full keyboard triage on the results table (j/k, i, d, Enter) with undo on every mark.",
+      "Portuguese (Brazil), direct and close: \"Tudo triado por aqui\", \"Licitação descartada.\" + Desfazer."
+    ],
+    "rules": [
+      { "name": "The One Blue Rule", "body": "Blue means action, focus, selection or \"nova\". It never decorates, never fills a header, never colors a chart.", "section": "colors" },
+      { "name": "The Semantic Only Rule", "body": "Green, amber and red appear only to carry a state (interest, PNCP health, deadline urgency, danger). There is no secondary brand color.", "section": "colors" },
+      { "name": "The Tabular Figures Rule", "body": "Every date, currency value and count uses `font-variant-numeric: tabular-nums`, so columns of numbers align.", "section": "typography" },
+      { "name": "The Weight Not Size Rule", "body": "Row state is expressed by weight (650 nova, 550 normal, 450 descartada), not by size or color badges.", "section": "typography" },
+      { "name": "The Float-Only Shadow Rule", "body": "A surface gets a shadow only if it sits above the page (popover, dialog, toast, drawer). Panels, tables, banners and lists stay flat.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep blue for action, focus, selection and \"nova\" only (The One Blue Rule).",
+      "Do show status as an 8px dot plus a word, and deadline urgency as text color on the relative deadline.",
+      "Do explain every result with the Porque line and highlight matched terms with the yellow mark.",
+      "Do use tabular figures for every date, value and count.",
+      "Do structure with 1px hairlines and gray washes; give a shadow only to floating surfaces.",
+      "Do pair every triage action with a toast that offers Desfazer.",
+      "Do keep shortcuts working (j/k/i/d/Enter) and label icon buttons with their key in the title.",
+      "Do write in Brazilian Portuguese, direct and close, in sentence case: \"3 novas de 6 encontradas.\""
+    ],
+    "donts": [
+      "Don't use metric or KPI cards as page structure; counts belong in the lede line, tabs and sidebar.",
+      "Don't use filled, saturated status pills or colored row backgrounds for status.",
+      "Don't add zebra striping or vertical grid lines to tables; it should never look like a spreadsheet.",
+      "Don't use colored side stripes (thick left borders) on rows, cards, banners or alerts.",
+      "Don't put small uppercase or tracked eyebrow labels above headings.",
+      "Don't introduce a second accent color or use the logo's gold in the UI.",
+      "Don't add shadows to panels, tables, banners or list rows."
+    ]
+  }
+}
