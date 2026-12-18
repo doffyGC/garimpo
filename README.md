@@ -43,7 +43,7 @@ npx npm@11 install                 # o npm 10 tem um bug com workspaces
 npm run db:up                      # Postgres na porta 5433
 npm run db:migrate -w @garimpo/api
 npm run dev:api                    # http://localhost:3000/health
-npm run dev:web                    # http://localhost:5173
+npm run dev:web                    # http://localhost:5180
 ```
 
 Testes e verificações:
