@@ -1,0 +1,19 @@
+{
+  "name": "garimpo",
+  "private": true,
+  "description": "Monitoramento de licitações do PNCP com alertas por pesquisa",
+  "workspaces": [
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev:api": "npm run start:dev -w @garimpo/api",
+    "dev:web": "npm run dev -w @garimpo/web",
+    "build": "npm run build --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "db:up": "docker compose up -d db"
+  }
+}
