@@ -15,12 +15,50 @@ function escapar(t: string) {
   return t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
+/** Terminações [singular, plural], sem acento. O "s" simples também cobre "toners" e "modems". */
+const FLEXOES = [
+  ['', 's'],
+  ['ao', 'oes'],
+  ['ao', 'aes'],
+  ['al', 'ais'],
+  ['el', 'eis'],
+  ['ol', 'ois'],
+  ['ul', 'uis'],
+  ['il', 'is'],
+  ['il', 'eis'],
+  ['m', 'ns'],
+  ['r', 'res'],
+  ['z', 'zes'],
+  ['s', 'ses'],
+  ['x', 'xes'],
+  ['h', 'hes'],
+] as const;
+
+/** A palavra e as formas possíveis dela no singular e no plural. */
+function flexoes(palavra: string): string[] {
+  const formas = new Set([palavra]);
+  const trocar = (de: string, para: string) => {
+    if (palavra.length > de.length && palavra.endsWith(de)) {
+      formas.add(palavra.slice(0, palavra.length - de.length) + para);
+    }
+  };
+  for (const [singular, plural] of FLEXOES) {
+    trocar(singular, plural);
+    trocar(plural, singular);
+  }
+  return [...formas];
+}
+
 /**
- * O termo precisa começar uma palavra: "computador" combina com "computadores",
- * mas não com "microcomputador". Ignora acentos e maiúsculas.
+ * O termo precisa ser a palavra inteira, no singular ou no plural: "computador" combina com
+ * "computadores", mas não com "microcomputador" nem "computadorizada". Ignora acentos e maiúsculas.
  */
 export function padraoTermo(termo: string): RegExp {
-  return new RegExp(`(^|[^\\p{L}\\p{N}])(${escapar(normalizar(termo))})`, 'gu');
+  const flexionado = normalizar(termo)
+    .split(/([\p{L}\p{N}]+)/u)
+    .map((parte, i) => (i % 2 ? `(?:${flexoes(parte).join('|')})` : escapar(parte)))
+    .join('');
+  return new RegExp(`(^|[^\\p{L}\\p{N}])(${flexionado})(?![\\p{L}\\p{N}])`, 'gu');
 }
 
 export function combina(texto: string, termo: string): boolean {

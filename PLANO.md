@@ -40,7 +40,7 @@ virou e a ordem de construção.
 - [x] Motor de matching: roda cada garimpo na frequência configurada, grava em `search_matches`
 - [x] Notificações na interface
 - [ ] Notificações por e-mail (Resend ou SES), com resumo das novas licitações
-- [ ] Aderência mais precisa: hoje o termo vale como começo de palavra, então "computador" também pega "computadorizada"
+- [x] Aderência mais precisa: o termo vale como palavra inteira, no singular ou no plural ("computador" não pega "computadorizada")
 - [x] Endpoints de resultados (com status) e detalhe da licitação com itens e arquivos
 - [ ] Relatório por período com exportação CSV
 
