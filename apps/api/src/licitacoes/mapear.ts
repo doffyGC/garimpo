@@ -15,7 +15,7 @@ export function linkPncp(t: Pick<Tender, 'orgaoCnpj' | 'ano' | 'sequencial'>): s
 
 /**
  * Termos de um garimpo que aparecem no objeto ou nos itens. Usa a mesma regra
- * do matching: o termo precisa começar uma palavra.
+ * do matching: a palavra inteira, no singular ou no plural.
  */
 export function termosQueCombinam(
   palavras: string[],

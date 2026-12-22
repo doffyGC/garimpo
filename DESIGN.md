@@ -361,7 +361,7 @@ The main action of every row, always named so beginners never need the shortcuts
 One grain per item of the licitação, up to 10 (beyond that the gold share is scaled to 10). A grain is gold (with a faint inner highlight and a darker gold rim) when that item matches the garimpo, an empty sand-stroked ring when not. It appears in the porque line of every row, at 11px in the verdict's aderência cell, and as a per-row marker in the detail items table. It carries role="img" and an aria-label ("2 de 3 itens combinam").
 
 ### Porque Line
-Under each object: the pepitas, then the matched terms each wrapped in a gold highlight, then "· **2 de 3** itens". It answers "why did this appear?" on every row. Matching follows one rule everywhere: a term must start a word ("computador" matches "computadores", not "microcomputador"), ignoring case and accents.
+Under each object: the pepitas, then the matched terms each wrapped in a gold highlight, then "· **2 de 3** itens". It answers "why did this appear?" on every row. Matching follows one rule everywhere: a term must be a whole word, singular or plural ("computador" matches "computadores", not "microcomputador" or "computadorizada"), ignoring case and accents.
 
 ### Countdown (Contagem)
 The deadline as a big Schibsted number with a small unit: "4 dias", or "Hoje". Ink by default, terra at ≤3 days, barro at 4–7, text-3 for "Encerrada", "Sem prazo" when absent. It is the leftmost column of every Hoje row and the first cell of the verdict.

@@ -25,6 +25,10 @@ describe('avaliar', () => {
     expect(avaliar(f, c('Notebooks', ['Locação de impressoras']))).toEqual([]);
   });
 
+  it('palavra excluída no singular também tira o plural', () => {
+    expect(avaliar(f, c('Notebooks', ['Locações de impressoras']))).toEqual([]);
+  });
+
   it('sem termo nenhum, não entra', () => {
     expect(avaliar(f, c('Serviço de limpeza'))).toEqual([]);
   });
